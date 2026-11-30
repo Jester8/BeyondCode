@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRightIcon } from '@/components/icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 const programmeLinks = [
@@ -33,6 +33,7 @@ const mobileSections = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const desktopNavRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -46,6 +47,33 @@ export function SiteHeader() {
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
+
+  useEffect(() => {
+    const closeDropdowns = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !desktopNavRef.current?.contains(event.target)
+      ) {
+        desktopNavRef.current
+          ?.querySelectorAll('details[open]')
+          .forEach((dropdown) => dropdown.removeAttribute('open'));
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        desktopNavRef.current
+          ?.querySelectorAll('details[open]')
+          .forEach((dropdown) => dropdown.removeAttribute('open'));
+      }
+    };
+
+    document.addEventListener('pointerdown', closeDropdowns);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeDropdowns);
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-white">
@@ -95,7 +123,8 @@ export function SiteHeader() {
 
           <nav
             aria-label="Primary"
-            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex xl:gap-6"
+            ref={desktopNavRef}
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 xl:flex xl:gap-6"
           >
             <Link
               href="/"
@@ -115,9 +144,9 @@ export function SiteHeader() {
             >
               Events
             </Link>
-            <details className="group relative">
+            <details name="primary-nav" className="group relative">
               <summary
-                className={`flex cursor-pointer list-none items-center gap-2 whitespace-nowrap text-sm font-bold transition-colors hover:text-violet [&::-webkit-details-marker]:hidden ${
+                className={`flex min-h-11 cursor-pointer list-none items-center gap-2 whitespace-nowrap text-sm font-bold transition-colors hover:text-violet [&::-webkit-details-marker]:hidden ${
                   pathname === '/programme' || pathname.startsWith('/speakers')
                     ? 'text-violet'
                     : 'text-ink/70'
@@ -126,13 +155,23 @@ export function SiteHeader() {
                 Programme
                 <span className="h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform group-open:-rotate-[135deg]" />
               </summary>
-              <div className="invisible absolute left-1/2 top-full z-[60] min-w-48 -translate-x-1/2 pt-4 opacity-0 transition group-open:visible group-open:opacity-100">
+              <div className="invisible absolute left-1/2 top-full z-[60] min-w-48 -translate-x-1/2 pt-2 opacity-0 transition group-open:visible group-open:opacity-100">
                 <div className="rounded-2xl border border-black/10 bg-white p-2 shadow-card">
                   {programmeLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      aria-current={pathname === link.href ? 'page' : undefined}
+                      aria-current={
+                        pathname === link.href ||
+                        (link.href !== '/' && pathname.startsWith(link.href))
+                          ? 'page'
+                          : undefined
+                      }
+                      onClick={(event) =>
+                        event.currentTarget
+                          .closest('details')
+                          ?.removeAttribute('open')
+                      }
                       className={`block whitespace-nowrap rounded-xl px-4 py-3 text-sm font-semibold transition hover:bg-paper hover:text-violet ${
                         pathname === link.href ? 'text-violet' : 'text-ink/70'
                       }`}
@@ -143,9 +182,9 @@ export function SiteHeader() {
                 </div>
               </div>
             </details>
-            <details className="group relative">
+            <details name="primary-nav" className="group relative">
               <summary
-                className={`flex cursor-pointer list-none items-center gap-2 whitespace-nowrap text-sm font-bold transition-colors hover:text-violet [&::-webkit-details-marker]:hidden ${
+                className={`flex min-h-11 cursor-pointer list-none items-center gap-2 whitespace-nowrap text-sm font-bold transition-colors hover:text-violet [&::-webkit-details-marker]:hidden ${
                   pathname === '/about' ||
                   pathname.startsWith('/team') ||
                   pathname.startsWith('/partners')
@@ -156,13 +195,23 @@ export function SiteHeader() {
                 About
                 <span className="h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform group-open:-rotate-[135deg]" />
               </summary>
-              <div className="invisible absolute left-1/2 top-full z-[60] min-w-48 -translate-x-1/2 pt-4 opacity-0 transition group-open:visible group-open:opacity-100">
+              <div className="invisible absolute left-1/2 top-full z-[60] min-w-48 -translate-x-1/2 pt-2 opacity-0 transition group-open:visible group-open:opacity-100">
                 <div className="rounded-2xl border border-black/10 bg-white p-2 shadow-card">
                   {aboutLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      aria-current={pathname === link.href ? 'page' : undefined}
+                      aria-current={
+                        pathname === link.href ||
+                        (link.href !== '/' && pathname.startsWith(link.href))
+                          ? 'page'
+                          : undefined
+                      }
+                      onClick={(event) =>
+                        event.currentTarget
+                          .closest('details')
+                          ?.removeAttribute('open')
+                      }
                       className={`block whitespace-nowrap rounded-xl px-4 py-3 text-sm font-semibold transition hover:bg-paper hover:text-violet ${
                         pathname === link.href ? 'text-violet' : 'text-ink/70'
                       }`}
@@ -187,7 +236,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-4">
             <Link
               href="/register"
-              className="group hidden min-h-11 items-center gap-3 rounded-full bg-ink px-5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-violet lg:inline-flex"
+              className="group hidden min-h-11 items-center gap-3 rounded-full bg-ink px-5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-violet xl:inline-flex"
             >
               Register
               <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -198,7 +247,7 @@ export function SiteHeader() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((open) => !open)}
-              className="grid h-11 w-11 place-items-center text-violet transition hover:text-ink lg:hidden"
+              className="grid h-11 w-11 place-items-center text-violet transition hover:text-ink xl:hidden"
             >
               <span className="sr-only">
                 {menuOpen ? 'Close menu' : 'Open menu'}
@@ -228,41 +277,61 @@ export function SiteHeader() {
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        className={`absolute right-4 top-full mt-2 w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-black/10 bg-white p-3 shadow-card transition duration-200 lg:hidden ${
+        className={`absolute right-4 top-full mt-2 w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-black/10 bg-white p-3 shadow-card transition duration-200 xl:hidden ${
           menuOpen
             ? 'visible translate-y-0 opacity-100'
             : 'invisible -translate-y-2 opacity-0'
         }`}
       >
-        {mobileSections.map((section, index) => (
-          <div
-            key={section.label || `section-${index}`}
-            className={index > 0 ? 'mt-2 border-t border-black/5 pt-2' : ''}
-          >
-            {section.label && (
-              <p className="px-4 pb-1 pt-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-black/40">
-                {section.label}
-              </p>
-            )}
-            {section.links.map((link) => (
+        {mobileSections.map((section, index) => {
+          const links = section.links.map((link) => {
+            const isCurrent =
+              pathname === link.href ||
+              (link.href !== '/' && pathname.startsWith(link.href));
+
+            return (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                aria-current={pathname === link.href ? 'page' : undefined}
+                aria-current={isCurrent ? 'page' : undefined}
                 className={`block rounded-2xl px-4 py-3 text-sm font-semibold hover:bg-paper ${
-                  pathname === link.href ? 'text-violet' : 'text-black/70'
+                  isCurrent ? 'text-violet' : 'text-black/70'
                 }`}
               >
                 {link.label}
               </Link>
-            ))}
-          </div>
-        ))}
+            );
+          });
+
+          if (section.label) {
+            return (
+              <details
+                key={section.label}
+                className="group border-t border-black/5 pt-1 first:border-0"
+              >
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-black/50 hover:bg-paper [&::-webkit-details-marker]:hidden">
+                  {section.label}
+                  <span className="h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform group-open:-rotate-[135deg]" />
+                </summary>
+                <div className="pb-1 pl-2">{links}</div>
+              </details>
+            );
+          }
+
+          return (
+            <div
+              key={`section-${index}`}
+              className={index > 0 ? 'mt-2 border-t border-black/5 pt-2' : ''}
+            >
+              {links}
+            </div>
+          );
+        })}
         <Link
           href="/register"
           onClick={() => setMenuOpen(false)}
-          className="group flex items-center justify-between rounded-2xl bg-ink px-4 py-3 text-sm font-extrabold text-white transition-colors hover:bg-violet"
+          className="group mt-2 flex min-h-11 items-center justify-between rounded-2xl bg-ink px-4 py-3 text-sm font-extrabold text-white transition-colors hover:bg-violet"
         >
           Register
           <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

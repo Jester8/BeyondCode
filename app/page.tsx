@@ -5,7 +5,8 @@ import { KineticTitle } from '@/components/kinetic-title';
 import { ArrowUpRightIcon } from '@/components/icons';
 import { MerchBundleFeature } from '@/components/merch-bundle-feature';
 import { merchProducts } from '@/components/merch-products';
-import { partnerOpportunities } from '@/components/partner-opportunities';
+import { PartnerOpportunityCarousel } from '@/components/partner-opportunity-carousel';
+import { programmeSessions, sessionTones } from '@/components/programme-sessions';
 import { SessionFlipCard } from '@/components/session-flip-card';
 import { SpeakerRoster } from '@/components/speaker-roster';
 import {
@@ -15,39 +16,6 @@ import {
   FeatureCard,
   SectionHeading,
 } from '@/components/site';
-
-const sessions = [
-  {
-    label: 'Opening talk and live audit',
-    title: 'Perception Marketing',
-    summary: 'A practical look at how trust shapes what people buy.',
-    description:
-      'How Nigerians decide to trust and buy: positioning, naira pricing, brand signals and social proof.',
-  },
-  {
-    label: 'Live build',
-    title: 'The Build: Shipping Faster with AI',
-    summary: 'Watch a working feature get built live with AI.',
-    description:
-      'A working feature built live, with an honest look at where AI saves hours and where it gets things wrong.',
-  },
-  {
-    label: 'Practical clinic',
-    title: 'Communication and Ethics',
-    summary: 'Build clearer proposals and make better decisions about data and money.',
-    description:
-      'Proposals that get replies, clear expectations on price and timelines, and the hard calls on data and money.',
-  },
-  {
-    label: 'Closing panel',
-    title: 'The Honest Panel',
-    summary: 'An honest conversation about building, selling and surviving in tech.',
-    description:
-      'Four practitioners talk openly about building, selling and surviving in Nigerian tech.',
-  },
-];
-
-const sessionTones = ['tangerine', 'violet', 'lime', 'ink'] as const;
 
 const reasons = [
   ['01', 'Real numbers', 'Users, naira, weeks and mistakes. Specifics are what you take home.'],
@@ -108,7 +76,7 @@ export default function HomePage() {
 
       <section
         aria-label="Beyond Code topics"
-        className="border-y border-white/10 bg-ink py-5 text-white"
+        className="hidden border-y border-white/10 bg-ink py-5 text-white sm:block"
       >
         <p className="sr-only">
           Markets, product, trust, money, communication, technology and people.
@@ -219,8 +187,8 @@ export default function HomePage() {
               Four sessions, one honest conversation.
             </SectionHeading>
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {sessions.map((session, index) => (
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {programmeSessions.map((session, index) => (
               <Reveal key={session.title} delay={index * 70}>
                 <SessionFlipCard
                   number={`0${index + 1}`}
@@ -229,6 +197,7 @@ export default function HomePage() {
                   summary={session.summary}
                   description={session.description}
                   tone={sessionTones[index]}
+                  showHint={false}
                 />
               </Reveal>
             ))}
@@ -368,45 +337,14 @@ export default function HomePage() {
                 Open ways to be part of the room.
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-white/60">
-                No sponsors have been announced yet. Explore the roles available
-                to organizations who want to support Beyond Code.
+                Dave Adullam is our official media partner, and ATC Africa is
+                our community partner. Explore additional ways to support
+                Beyond Code.
               </p>
             </Reveal>
           </div>
-          <div className="partner-marquee mt-10 py-2">
-            <p className="sr-only">
-              Open opportunities:{' '}
-              {partnerOpportunities.map((item) => item.title).join(', ')}.
-            </p>
-            <div className="partner-marquee-track" aria-hidden="true">
-              {[0, 1].map((copy) => (
-                <div
-                  key={copy}
-                  className="flex shrink-0 items-center gap-3 px-2 sm:gap-4"
-                >
-                  {partnerOpportunities.map((opportunity) => (
-                    <div
-                      key={`${copy}-${opportunity.slug}`}
-                      className="inline-flex h-24 min-w-[240px] items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 sm:min-w-[280px] sm:px-5"
-                    >
-                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[0.04] text-center text-[9px] font-extrabold uppercase leading-tight tracking-[0.1em] text-lime">
-                        Your
-                        <br />
-                        logo
-                      </span>
-                      <span>
-                        <span className="block text-[9px] font-extrabold uppercase tracking-[0.16em] text-lime">
-                          {opportunity.category}
-                        </span>
-                        <span className="mt-1 block text-sm font-extrabold text-white sm:text-base">
-                          {opportunity.title}
-                        </span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+          <div className="mt-8">
+            <PartnerOpportunityCarousel dark />
           </div>
         </Container>
       </section>

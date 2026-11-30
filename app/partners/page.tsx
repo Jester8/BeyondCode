@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRightIcon } from '@/components/icons';
-import { PartnerOpportunityCards } from '@/components/partner-opportunity-cards';
+import { PartnerOpportunityCarousel } from '@/components/partner-opportunity-carousel';
 import { partnerOpportunities } from '@/components/partner-opportunities';
 import { Container, PageIntro } from '@/components/site';
 
@@ -19,24 +19,9 @@ export default function PartnersPage() {
         description="Explore open ways to help create a useful, welcoming day for Nigeria’s technology community."
       />
 
-      <section className="bg-paper py-16 sm:py-24">
+      <section className="bg-paper pb-12 pt-6 sm:pb-20 sm:pt-8">
         <Container>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-            <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet">
-                Open opportunities
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl">
-                Find a role that fits your work.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-black/60 sm:text-base">
-              These are partnership opportunities, not confirmed sponsors.
-              Select a role to see its proposed contribution and recognition.
-            </p>
-          </div>
-
-          <PartnerOpportunityCards opportunities={partnerOpportunities} />
+          <PartnerOpportunityCarousel opportunities={partnerOpportunities} />
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-ink p-6 text-white sm:p-8">
             <div>

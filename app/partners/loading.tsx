@@ -1,4 +1,4 @@
-import { PartnerOpportunityCardsSkeleton } from '@/components/partner-opportunity-cards';
+import { PartnerOpportunityCarouselSkeleton } from '@/components/partner-opportunity-carousel';
 import { Container } from '@/components/site';
 
 export default function PartnersLoading() {
@@ -13,7 +13,7 @@ export default function PartnersLoading() {
             </div>
             <div className="h-12 w-full max-w-md animate-pulse rounded bg-black/10 motion-reduce:animate-none" />
           </div>
-          <PartnerOpportunityCardsSkeleton />
+          <PartnerOpportunityCarouselSkeleton />
         </Container>
       </section>
     </main>

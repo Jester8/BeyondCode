@@ -10,7 +10,8 @@ import {
 
 export const metadata = {
   title: 'Speakers',
-  description: 'Meet the Beyond Code 2027 convener and upcoming guest speakers.',
+  description:
+    'Meet Beyond Code 2027 convener Olusanya Samuel, guest speaker Tope James, and upcoming speakers.',
 };
 
 export default function SpeakersPage() {
@@ -18,8 +19,8 @@ export default function SpeakersPage() {
     <main id="main-content">
       <PageIntro
         eyebrow="Guest speakers"
-        title="One confirmed voice. More to come."
-        description="Meet our convener and see who else is joining the room at Beyond Code 2027."
+        title="Two confirmed voices. More to come."
+        description="Meet our convener and guest speaker, and see who else is joining the room at Beyond Code 2027."
       />
 
       <section className="bg-ink py-16 text-white sm:py-24">

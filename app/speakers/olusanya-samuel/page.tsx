@@ -10,8 +10,8 @@ import {
 } from '@/components/site';
 
 export const metadata = {
-  title: 'Olusanya Samuel A.',
-  description: 'Meet Beyond Code convener and full-stack developer Olusanya Samuel A.',
+  title: 'Olusanya Samuel',
+  description: 'Meet Beyond Code convener and full-stack developer Olusanya Samuel.',
 };
 
 export default function OlusanyaSamuelPage() {
@@ -50,7 +50,7 @@ export default function OlusanyaSamuelPage() {
           <Reveal className="relative mx-auto aspect-[0.8] w-full max-w-sm overflow-hidden rounded-[2rem] bg-white shadow-card">
             <Image
               src="/assets/sam-web.jpg"
-              alt="Olusanya Samuel A."
+              alt="Olusanya Samuel"
               fill
               priority
               sizes="(max-width: 1024px) 80vw, 34vw"
@@ -97,7 +97,7 @@ export default function OlusanyaSamuelPage() {
           <Reveal>
             <div className="space-y-5 text-base leading-relaxed text-black/65 sm:text-lg">
               <p>
-                Olusanya Samuel A. is a full-stack software developer based in
+                Olusanya Samuel is a full-stack software developer based in
                 Ibadan, Nigeria, with more than five years of professional
                 experience. He builds responsive, scalable web and mobile
                 applications and enjoys carrying a product from an early idea

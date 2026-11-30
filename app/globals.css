@@ -171,6 +171,24 @@ h6 {
   animation-play-state: paused;
 }
 
+.partners-carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-color: rgb(9 9 9 / 35%) transparent;
+  scrollbar-width: thin;
+}
+
+.partners-carousel-dark {
+  scrollbar-color: rgb(255 255 255 / 45%) transparent;
+}
+
+.partners-carousel-track {
+  display: flex;
+  width: max-content;
+  scroll-behavior: auto;
+}
+
 .team-marquee {
   overflow: hidden;
 }
@@ -314,6 +332,18 @@ h6 {
   }
 
   .partner-marquee-track > div:nth-child(2) {
+    display: none;
+  }
+
+  .partners-carousel {
+    scrollbar-width: auto;
+  }
+
+  .partners-carousel-track {
+    scroll-behavior: auto;
+  }
+
+  .partners-carousel-track > div:nth-child(2) {
     display: none;
   }
 

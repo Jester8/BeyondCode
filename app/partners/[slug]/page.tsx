@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeftIcon } from '@/components/icons';
-import { PartnerLogoPlaceholder } from '@/components/partner-opportunity-cards';
+import { PartnerLogoPlaceholder } from '@/components/partner-opportunity-carousel';
 import { partnerOpportunities } from '@/components/partner-opportunities';
 import { Container, PageIntro } from '@/components/site';
 

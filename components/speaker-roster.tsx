@@ -21,7 +21,7 @@ type Speaker = {
 
 const speakers: Speaker[] = [
   {
-    name: 'Olusanya Samuel A.',
+    name: 'Olusanya Samuel',
     role: 'Convener, Beyond Code',
     category: 'Confirmed speaker',
     image: '/assets/sam-web.jpg',
@@ -29,10 +29,10 @@ const speakers: Speaker[] = [
     accent: 'bg-[#6536D8]',
   },
   {
-    name: 'Speaker announcement soon',
-    role: 'A new perspective is joining the room.',
-    category: 'Guest speaker',
-    mark: '01',
+    name: 'Tope James',
+    role: 'Guest speaker',
+    category: 'Confirmed speaker',
+    image: '/assets/tope.jpg',
     accent: 'bg-[#FF6547]',
   },
   {
@@ -64,7 +64,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
     <motion.article
       whileHover={reduceMotion ? undefined : { y: -6 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
-      className="group overflow-hidden border border-white/10 bg-white/[0.04]"
+      className="group flex h-full flex-col overflow-hidden border border-white/10 bg-white/[0.04]"
     >
       <div
         className={`relative aspect-[0.84] overflow-hidden ${speaker.accent}`}
@@ -97,7 +97,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
           {speaker.category}
         </span>
       </div>
-      <div className="min-h-28 p-5 sm:p-6">
+      <div className="flex min-h-32 flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
           {speaker.name}
         </h3>
@@ -127,7 +127,7 @@ export function SpeakerRoster() {
 
   return (
     <>
-      <div className="hidden grid-cols-2 gap-5 md:grid lg:grid-cols-3">
+      <div className="hidden auto-rows-fr grid-cols-2 gap-5 md:grid lg:grid-cols-3">
         {speakers.map((speaker) => (
           <SpeakerCard key={speaker.name} speaker={speaker} />
         ))}
