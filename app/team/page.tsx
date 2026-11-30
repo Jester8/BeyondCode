@@ -64,9 +64,28 @@ const teamMembers: TeamMember[] = [
   },
 ];
 
+const teamLeads: TeamMember[] = [
+  {
+    name: 'Enoch Antony',
+    role: 'Team Lead, Media',
+    category: 'Media',
+    image: '/assets/tony.png',
+    href: '/team/enoch-antony',
+    accent: 'bg-[#222222]',
+  },
+  {
+    name: 'Victory Adedunmola Oni',
+    role: 'Team Lead, Protocol',
+    category: 'Protocol',
+    image: '/assets/adedu.png',
+    href: '/team/adedunmola-victory',
+    accent: 'bg-[#242733]',
+  },
+];
+
 function TeamCard({ member }: { member: TeamMember }) {
   const card = (
-    <article className="group overflow-hidden border border-white/10 bg-white/[0.04] transition-transform duration-300 hover:-translate-y-1">
+    <article className="group h-full overflow-hidden border border-white/10 bg-white/[0.04] transition-transform duration-300 hover:-translate-y-1">
       <div className={`relative aspect-[0.84] overflow-hidden ${member.accent}`}>
         {member.image ? (
           <Image
@@ -149,6 +168,38 @@ export default function TeamPage() {
                   className="flex shrink-0 items-stretch gap-5 px-2"
                 >
                   {teamMembers.map((member) => (
+                    <TeamCard key={`${copy}-${member.name}`} member={member} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="overflow-hidden bg-ink py-16 text-white sm:py-24">
+        <Container>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+            Team Leads
+          </p>
+          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl">
+            Meet the team leads.
+          </h2>
+          <p className="sr-only">
+            Team leads: {teamLeads.map((member) => member.name).join(', ')}.
+          </p>
+          <div
+            aria-label="Beyond Code team leads"
+            role="region"
+            className="team-marquee mt-10"
+          >
+            <div className="team-marquee-track" aria-hidden="true">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="flex shrink-0 items-stretch gap-5 px-2"
+                >
+                  {teamLeads.map((member) => (
                     <TeamCard key={`${copy}-${member.name}`} member={member} />
                   ))}
                 </div>

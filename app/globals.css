@@ -200,7 +200,7 @@ h6 {
 .team-marquee-track {
   display: flex;
   width: max-content;
-  animation: topic-scroll 48s linear infinite;
+  animation: topic-scroll 72s linear infinite;
 }
 
 .session-flip-card {

@@ -269,6 +269,61 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section className="bg-ink py-16 text-white sm:py-24">
+        <Container className="grid items-center gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
+          <Reveal>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+              Beyond Code Conversations
+            </p>
+            <h2 className="mt-4 max-w-xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl">
+              Beyond Code Conversations with Sam.
+            </h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-white/65 sm:text-lg">
+              What to expect: candid conversations on tech news, the people
+              behind the code, real wins and losses, building with AI, selling
+              to Nigerians, and business and ethics.
+            </p>
+            <p className="mt-3 max-w-xl text-sm font-bold leading-relaxed text-lime">
+              Watch Beyond Code Conversations with Sam on YouTube.
+            </p>
+            <a
+              href="https://www.youtube.com/@Olusanyasam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 text-sm font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-white"
+            >
+              Visit the YouTube channel
+              <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </Reveal>
+          <Reveal delay={90}>
+            <a
+              href="https://www.youtube.com/@Olusanyasam"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch Beyond Code Conversations with Sam on YouTube"
+              className="group relative mx-auto block aspect-[0.8] w-full max-w-[420px] overflow-hidden rounded-3xl bg-ink focus-visible:outline-white"
+            >
+              <Image
+                src="/assets/beyondcc.jpeg"
+                alt="Beyond Code Conversations with Sam YouTube artwork"
+                fill
+                sizes="(max-width: 768px) 90vw, 40vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <span className="absolute inset-0 grid place-items-center bg-black/10 transition-colors group-hover:bg-black/25">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-tangerine text-white shadow-card">
+                  <span
+                    aria-hidden="true"
+                    className="ml-1 h-0 w-0 border-y-[9px] border-l-[13px] border-y-transparent border-l-white"
+                  />
+                </span>
+              </span>
+            </a>
+          </Reveal>
+        </Container>
+      </section>
+
       <section className="bg-paper py-16 sm:py-24">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
