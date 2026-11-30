@@ -190,7 +190,11 @@ h6 {
 }
 
 .team-marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-color: rgb(255 255 255 / 45%) transparent;
+  scrollbar-width: thin;
 }
 
 .team-marquee {
@@ -201,6 +205,16 @@ h6 {
   display: flex;
   width: max-content;
   animation: topic-scroll 72s linear infinite;
+}
+
+@media (max-width: 767px) {
+  .team-marquee-track {
+    animation: none;
+  }
+
+  .team-marquee-track > div:nth-child(2) {
+    display: none;
+  }
 }
 
 .session-flip-card {
@@ -371,14 +385,7 @@ h6 {
   }
 
   .team-marquee-track {
-    width: 100%;
     animation: none;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .team-marquee-track > div:nth-child(2) {
-    display: none;
   }
 
   .event-ticker-track {

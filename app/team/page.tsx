@@ -127,12 +127,12 @@ function TeamCard({ member }: { member: TeamMember }) {
     <Link
       href={member.href}
       aria-label={`View profile of ${member.name}`}
-      className="block w-[min(76vw,280px)] shrink-0 focus-visible:outline-white"
+      className="block w-[min(76vw,280px)] shrink-0 snap-start focus-visible:outline-white"
     >
       {card}
     </Link>
   ) : (
-    <div className="w-[min(76vw,280px)] shrink-0">{card}</div>
+    <div className="w-[min(76vw,280px)] shrink-0 snap-start">{card}</div>
   );
 }
 
@@ -159,7 +159,8 @@ export default function TeamPage() {
           <div
             aria-label="Beyond Code team"
             role="region"
-            className="team-marquee mt-10"
+            tabIndex={0}
+            className="team-marquee mt-10 snap-x snap-mandatory touch-pan-x pb-4"
           >
             <div className="team-marquee-track" aria-hidden="true">
               {[0, 1].map((copy) => (
@@ -191,7 +192,8 @@ export default function TeamPage() {
           <div
             aria-label="Beyond Code team leads"
             role="region"
-            className="team-marquee mt-10"
+            tabIndex={0}
+            className="team-marquee mt-10 snap-x snap-mandatory touch-pan-x pb-4"
           >
             <div className="team-marquee-track" aria-hidden="true">
               {[0, 1].map((copy) => (
