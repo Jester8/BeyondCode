@@ -12,6 +12,7 @@ type TeamMember = {
   role: string;
   category: string;
   image?: string;
+  bio?: string;
   href?: string;
   mark?: string;
   accent: string;
@@ -23,6 +24,7 @@ const teamMembers: TeamMember[] = [
     role: 'Convener, Beyond Code',
     category: 'Convener',
     image: '/assets/sam-web.jpg',
+    bio: 'Ibadan-based full-stack developer building responsive web and mobile products, with a focus on clean architecture, user experience and performance.',
     href: '/speakers/olusanya-samuel',
     accent: 'bg-[#6536D8]',
   },
@@ -31,6 +33,7 @@ const teamMembers: TeamMember[] = [
     role: 'Operations Lead',
     category: 'Operations',
     image: '/assets/abimbola-babatunde.png',
+    bio: 'Communications professional and partnerships manager who leads content, editorial production and opportunity curation at APVA.',
     href: '/team/abimbola-babatunde',
     accent: 'bg-[#FFB7D5]',
   },
@@ -38,6 +41,7 @@ const teamMembers: TeamMember[] = [
     name: 'Aboderin Daniel',
     role: 'Partnerships Lead',
     category: 'Partnerships',
+    bio: 'Leads partnerships for Beyond Code.',
     mark: '01',
     accent: 'bg-[#FF6547]',
   },
@@ -70,6 +74,7 @@ const teamLeads: TeamMember[] = [
     role: 'Team Lead, Media',
     category: 'Media',
     image: '/assets/tony.png',
+    bio: 'Visual designer and creative strategist specializing in brand identity and multi-brand visual assets.',
     href: '/team/enoch-antony',
     accent: 'bg-[#222222]',
   },
@@ -78,6 +83,7 @@ const teamLeads: TeamMember[] = [
     role: 'Team Lead, Protocol',
     category: 'Protocol',
     image: '/assets/adedu.png',
+    bio: 'Entrepreneur and Creative Director of VA BAKEHOUSE, passionate about collaboration and purposeful leadership.',
     href: '/team/adedunmola-victory',
     accent: 'bg-[#242733]',
   },
@@ -85,39 +91,36 @@ const teamLeads: TeamMember[] = [
 
 function TeamCard({ member }: { member: TeamMember }) {
   const card = (
-    <article className="group h-full overflow-hidden border border-white/10 bg-white/[0.04] transition-transform duration-300 hover:-translate-y-1">
-      <div className={`relative aspect-[0.84] overflow-hidden ${member.accent}`}>
+    <article className="group grid min-h-[260px] h-full grid-cols-[0.82fr_1.18fr] overflow-hidden border border-white/10 bg-white/[0.04] transition-transform duration-300 hover:-translate-y-1">
+      <div className={`relative min-h-full overflow-hidden ${member.accent}`}>
         {member.image ? (
           <Image
             src={member.image}
             alt={member.name}
             fill
-            sizes="(max-width: 767px) 86vw, (max-width: 1023px) 44vw, 30vw"
+            sizes="(max-width: 767px) 38vw, 180px"
             className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-            <span className="absolute -right-5 -top-10 select-none text-[15rem] font-extrabold leading-none tracking-[-0.12em] text-ink/10 sm:text-[18rem]">
+            <span className="absolute -right-5 -top-4 select-none text-[9rem] font-extrabold leading-none tracking-[-0.12em] text-ink/10 sm:text-[12rem]">
               {member.mark}
             </span>
-            <div className="absolute inset-x-7 bottom-8">
-              <span className="mb-3 block h-1 w-12 bg-ink/60" />
-              <p className="max-w-[8ch] text-4xl font-extrabold uppercase leading-[0.86] tracking-[-0.06em] text-ink sm:text-5xl">
-                Coming soon
-              </p>
-            </div>
           </div>
         )}
-        <span className="absolute right-4 top-4 bg-white px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.15em] text-ink [clip-path:polygon(7%_0,100%_0,93%_50%,100%_100%,7%_100%,0_50%)] sm:text-xs">
+      </div>
+      <div className="flex min-w-0 flex-col justify-center p-3 sm:p-5">
+        <span className="w-fit bg-lime px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.12em] text-ink sm:px-3 sm:text-[10px]">
           {member.category}
         </span>
-      </div>
-      <div className="h-36 shrink-0 overflow-hidden p-5">
-        <h3 className="line-clamp-2 text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
+        <h3 className="mt-3 text-base font-extrabold leading-tight tracking-tight text-white sm:text-xl">
           {member.name}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/60">
+        <p className="mt-1 text-[10px] font-bold leading-relaxed text-lime sm:text-xs">
           {member.role}
+        </p>
+        <p className="mt-2 line-clamp-5 text-[10px] leading-relaxed text-white/65 sm:text-xs">
+          {member.bio ?? 'More team details coming soon.'}
         </p>
       </div>
     </article>
@@ -127,12 +130,12 @@ function TeamCard({ member }: { member: TeamMember }) {
     <Link
       href={member.href}
       aria-label={`View profile of ${member.name}`}
-      className="block w-[min(76vw,280px)] shrink-0 snap-start focus-visible:outline-white"
+      className="block w-[min(88vw,440px)] shrink-0 snap-start focus-visible:outline-white"
     >
       {card}
     </Link>
   ) : (
-    <div className="w-[min(76vw,280px)] shrink-0 snap-start">{card}</div>
+    <div className="w-[min(88vw,440px)] shrink-0 snap-start">{card}</div>
   );
 }
 

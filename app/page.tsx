@@ -374,9 +374,7 @@ export default function HomePage() {
                 Open ways to be part of the room.
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-white/60">
-                Dave Adullam is our official media partner, and ATC Africa is
-                our community partner. Explore additional ways to support
-                Beyond Code.
+                Meet our partners making the events possible.
               </p>
             </Reveal>
           </div>
