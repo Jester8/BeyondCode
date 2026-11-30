@@ -175,6 +175,7 @@ h6 {
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-color: rgb(9 9 9 / 35%) transparent;
   scrollbar-width: thin;
 }

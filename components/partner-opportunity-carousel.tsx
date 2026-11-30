@@ -120,7 +120,7 @@ export function PartnerOpportunityCarousel({
   return (
     <div
       ref={carouselRef}
-      aria-label="Beyond Code partners and opportunities"
+      aria-label="Beyond Code partners and opportunities; swipe horizontally to explore"
       aria-roledescription="carousel"
       role="region"
       tabIndex={0}
