@@ -9,6 +9,7 @@ import { PartnerOpportunityCarousel } from '@/components/partner-opportunity-car
 import { programmeSessions, sessionTones } from '@/components/programme-sessions';
 import { SessionFlipCard } from '@/components/session-flip-card';
 import { SpeakerRoster } from '@/components/speaker-roster';
+import { ConversationFlipCard } from '@/components/conversation-flip-card';
 import {
   ButtonLink,
   Container,
@@ -283,56 +284,23 @@ export default function HomePage() {
               behind the code, real wins and losses, building with AI, selling
               to Nigerians, and business and ethics.
             </p>
-            <p className="mt-3 max-w-xl text-sm font-bold leading-relaxed text-lime">
-              Watch Beyond Code Conversations with Sam on YouTube.
-            </p>
             <a
               href="https://www.youtube.com/@Olusanyasam"
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 text-sm font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-white"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-lime transition hover:text-white"
             >
-              Visit the YouTube channel
-              <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Visit the YouTube channel <ArrowUpRightIcon />
             </a>
           </Reveal>
           <Reveal delay={90}>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {[
-                {
-                  src: '/assets/beyondcc.jpeg',
-                  alt: 'Beyond Code Conversations with Sam flyer featuring the six conversation topics',
-                },
-                {
-                  src: '/assets/beyondcode.jpeg',
-                  alt: 'Beyond Code Conversations with Sam podcast artwork',
-                },
-              ].map((artwork) => (
-                <a
-                  key={artwork.src}
-                  href="https://www.youtube.com/@Olusanyasam"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Watch Beyond Code Conversations with Sam on YouTube"
-                  className="group relative block aspect-[0.8] overflow-hidden rounded-2xl bg-ink focus-visible:outline-white sm:rounded-3xl"
-                >
-                  <Image
-                    src={artwork.src}
-                    alt={artwork.alt}
-                    fill
-                    sizes="(max-width: 768px) 45vw, 20vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute inset-0 grid place-items-center bg-black/10 transition-colors group-hover:bg-black/25">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-tangerine text-white shadow-card sm:h-16 sm:w-16">
-                      <span
-                        aria-hidden="true"
-                        className="ml-1 h-0 w-0 border-y-[7px] border-l-[10px] border-y-transparent border-l-white sm:border-y-[9px] sm:border-l-[13px]"
-                      />
-                    </span>
-                  </span>
-                </a>
-              ))}
+            <div className="mx-auto w-full max-w-[420px]">
+              <ConversationFlipCard
+                frontSrc="/assets/beyondcc.jpeg"
+                frontAlt="Beyond Code Conversations with Sam flyer featuring the six conversation topics"
+                backSrc="/assets/beyondcode.jpeg"
+                backAlt="Beyond Code Conversations with Sam podcast artwork"
+              />
             </div>
           </Reveal>
         </Container>

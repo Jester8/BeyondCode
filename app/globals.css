@@ -207,6 +207,29 @@ h6 {
   perspective: 1200px;
 }
 
+.conversation-flip-card {
+  perspective: 1200px;
+}
+
+.conversation-flip-inner {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+}
+
+.conversation-flip-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.conversation-flip-back {
+  transform: rotateY(180deg);
+}
+
 .session-flip-inner {
   position: relative;
   display: block;
