@@ -297,29 +297,43 @@ export default function HomePage() {
             </a>
           </Reveal>
           <Reveal delay={90}>
-            <a
-              href="https://www.youtube.com/@Olusanyasam"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Watch Beyond Code Conversations with Sam on YouTube"
-              className="group relative mx-auto block aspect-[0.8] w-full max-w-[420px] overflow-hidden rounded-3xl bg-ink focus-visible:outline-white"
-            >
-              <Image
-                src="/assets/beyondcc.jpeg"
-                alt="Beyond Code Conversations with Sam YouTube artwork"
-                fill
-                sizes="(max-width: 768px) 90vw, 40vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              <span className="absolute inset-0 grid place-items-center bg-black/10 transition-colors group-hover:bg-black/25">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-tangerine text-white shadow-card">
-                  <span
-                    aria-hidden="true"
-                    className="ml-1 h-0 w-0 border-y-[9px] border-l-[13px] border-y-transparent border-l-white"
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {[
+                {
+                  src: '/assets/beyondcc.jpeg',
+                  alt: 'Beyond Code Conversations with Sam flyer featuring the six conversation topics',
+                },
+                {
+                  src: '/assets/beyondcode.jpeg',
+                  alt: 'Beyond Code Conversations with Sam podcast artwork',
+                },
+              ].map((artwork) => (
+                <a
+                  key={artwork.src}
+                  href="https://www.youtube.com/@Olusanyasam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Watch Beyond Code Conversations with Sam on YouTube"
+                  className="group relative block aspect-[0.8] overflow-hidden rounded-2xl bg-ink focus-visible:outline-white sm:rounded-3xl"
+                >
+                  <Image
+                    src={artwork.src}
+                    alt={artwork.alt}
+                    fill
+                    sizes="(max-width: 768px) 45vw, 20vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                </span>
-              </span>
-            </a>
+                  <span className="absolute inset-0 grid place-items-center bg-black/10 transition-colors group-hover:bg-black/25">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-tangerine text-white shadow-card sm:h-16 sm:w-16">
+                      <span
+                        aria-hidden="true"
+                        className="ml-1 h-0 w-0 border-y-[7px] border-l-[10px] border-y-transparent border-l-white sm:border-y-[9px] sm:border-l-[13px]"
+                      />
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
           </Reveal>
         </Container>
       </section>
