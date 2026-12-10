@@ -42,7 +42,7 @@ export default function EventsPage() {
                 Upcoming event
               </p>
             </div>
-            <article className="grid overflow-hidden rounded-[2rem] border border-black/[0.07] bg-white shadow-card lg:grid-cols-[0.8fr_1.2fr]">
+            <article className="grid overflow-hidden rounded-md border border-black/[0.07] bg-white shadow-card lg:grid-cols-[0.8fr_1.2fr]">
               <div className="relative aspect-[3/4] bg-white lg:aspect-auto">
                 <Image
                   src="/assets/business-of-tech-event.png"
@@ -57,7 +57,7 @@ export default function EventsPage() {
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-tangerine">
                   Beyond Code 2027
                 </p>
-                <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-4xl">
+                <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
                   The Business of Tech
                 </h2>
                 <p className="mt-4 max-w-xl leading-relaxed text-black/60">
@@ -136,7 +136,7 @@ export default function EventsPage() {
             </Link>
           </Reveal>
           <Reveal>
-            <div className="relative aspect-[1.35] overflow-hidden rounded-3xl bg-paper">
+            <div className="relative aspect-[1.35] overflow-hidden rounded-md bg-paper">
               <Image
                 src="/assets/event-networking.jpg"
                 alt="Attendees having a relaxed conversation at a technology gathering"

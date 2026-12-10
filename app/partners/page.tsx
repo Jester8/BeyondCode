@@ -23,7 +23,7 @@ export default function PartnersPage() {
         <Container>
           <PartnerOpportunityCarousel opportunities={partnerOpportunities} />
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-ink p-6 text-white sm:p-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-md bg-ink p-6 text-white sm:p-8">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-lime">
                 Have another idea?

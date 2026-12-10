@@ -27,7 +27,7 @@ export default function AdedunmolaVictoryPage() {
             <ArrowLeftIcon className="h-3.5 w-3.5 shrink-0" />
             Back to the team
           </Link>
-          <article className="grid min-h-72 overflow-hidden rounded-3xl bg-ink text-white md:grid-cols-[0.8fr_1.2fr]">
+          <article className="grid min-h-72 overflow-hidden rounded-md bg-ink text-white md:grid-cols-[0.8fr_1.2fr]">
             <div className="relative min-h-60 overflow-hidden bg-[#242733] md:min-h-full">
               <Image
                 src="/assets/adedu.png"
@@ -39,10 +39,10 @@ export default function AdedunmolaVictoryPage() {
               />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-lime">
                 Beyond Code team
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-4xl">
                 Victory Adedunmola Oni
               </h2>
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-white/70 sm:text-base">

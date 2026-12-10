@@ -47,25 +47,27 @@ export function MagneticLink({
     >
       <Link
         href={href}
-        className={
+        className={`group inline-flex items-center justify-center gap-2.5 font-display font-bold uppercase transition duration-300 ${
           secondary
-            ? `inline-flex items-center justify-center rounded-full border-2 font-extrabold uppercase transition duration-300 ${
+            ? `rounded-sm border ${
                 onDark
-                  ? 'border-white text-white hover:bg-white hover:text-ink'
-                  : 'border-current text-ink hover:bg-ink hover:text-white'
-              } ${
-                fullWidth
-                  ? 'min-h-10 w-full whitespace-nowrap px-1 text-[9px] tracking-tight sm:min-h-12 sm:px-6 sm:text-sm sm:tracking-wide'
-                  : 'min-h-12 px-6 text-sm tracking-wide'
+                  ? 'border-white/30 bg-white/[0.03] text-white hover:border-white hover:bg-white hover:text-ink'
+                  : 'border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white'
               }`
-            : `inline-flex items-center justify-center rounded-full bg-lime font-extrabold uppercase text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-[#a8dc24] hover:shadow-lg hover:shadow-black/10 ${
-                fullWidth
-                  ? 'min-h-10 w-full whitespace-nowrap px-1 text-[9px] tracking-tight sm:min-h-12 sm:px-6 sm:text-sm sm:tracking-wide'
-                  : 'min-h-12 px-6 text-sm tracking-wide'
-              }`
-        }
+            : 'chamfer-sm bg-lime text-ink hover:bg-[#a9e01a]'
+        } ${
+          fullWidth
+            ? 'min-h-11 w-full whitespace-nowrap px-2 text-[11px] tracking-[0.06em] sm:min-h-12 sm:px-6 sm:text-sm'
+            : 'min-h-12 px-6 text-sm tracking-[0.08em]'
+        }`}
       >
         {children}
+        <span
+          aria-hidden="true"
+          className="font-mono text-base leading-none transition-transform duration-300 group-hover:translate-x-1"
+        >
+          →
+        </span>
       </Link>
     </motion.div>
   );

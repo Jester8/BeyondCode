@@ -42,7 +42,7 @@ export default function MerchPage() {
       <section className="py-10 sm:py-16">
         <Container>
           <div className="grid gap-3 md:grid-cols-[1.15fr_0.85fr]">
-            <div className="relative aspect-[1.3] overflow-hidden rounded-3xl bg-[#E8E8E8] sm:rounded-[2rem]">
+            <div className="relative aspect-[1.3] overflow-hidden rounded-md bg-[#E8E8E8] sm:rounded-md">
               <Image
                 src="/assets/merch/tshirt-navy-logo.png"
                 alt="Navy Beyond Code T-shirt with the colorful logo"
@@ -56,7 +56,7 @@ export default function MerchPage() {
               {merchShowcase.map((item) => (
                 <div
                   key={item.src}
-                  className="relative aspect-[1.15] overflow-hidden rounded-2xl bg-[#E8E8E8] sm:rounded-3xl"
+                  className="relative aspect-[1.15] overflow-hidden rounded-md bg-[#E8E8E8] sm:rounded-md"
                 >
                   <Image
                     src={item.src}
@@ -79,10 +79,10 @@ export default function MerchPage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ink">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink">
                 The collection
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-[1.02] tracking-[-0.01em] text-ink sm:text-5xl">
                 Made to move with you.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-black/60 sm:text-lg">
@@ -143,12 +143,12 @@ export default function MerchPage() {
       </section>
 
       <section className="py-16 sm:py-24">
-        <Container className="stage-panel relative overflow-hidden rounded-[2rem] px-7 py-12 text-center text-white sm:px-14 sm:py-16">
+        <Container className="stage-panel relative overflow-hidden rounded-md px-7 py-12 text-center text-white sm:px-14 sm:py-16">
           <div className="relative z-10 mx-auto max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-lime">
               Beyond Code 2027
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.01em] sm:text-5xl">
               Good things are worth looking forward to.
             </h2>
             <p className="mt-4 leading-relaxed text-white/75">

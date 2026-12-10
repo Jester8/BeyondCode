@@ -28,7 +28,7 @@ export default function EnochAntonyPage() {
             Back to the team
           </Link>
           <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-            <div className="relative mx-auto aspect-[0.84] w-full max-w-sm overflow-hidden rounded-3xl bg-[#222222]">
+            <div className="relative mx-auto aspect-[0.84] w-full max-w-sm overflow-hidden rounded-md bg-[#222222]">
               <Image
                 src="/assets/tony.png"
                 alt="Enoch Antony"
@@ -39,10 +39,10 @@ export default function EnochAntonyPage() {
               />
             </div>
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-violet">
                 Beyond Code team
               </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-4xl">
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.01em] text-ink sm:text-4xl">
                 Systems thinking meets visual storytelling.
               </h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-black/65">

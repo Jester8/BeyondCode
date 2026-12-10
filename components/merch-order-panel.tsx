@@ -20,7 +20,7 @@ export function MerchOrderPanel({ product }: { product: MerchProduct }) {
   return (
     <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-12">
       <div
-        className={`relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl bg-paper ${
+        className={`relative mx-auto w-full max-w-xl overflow-hidden rounded-md bg-paper ${
           selectedImage.cropPosition ? 'aspect-[0.74]' : 'aspect-[1.15]'
         }`}
       >
@@ -54,7 +54,7 @@ export function MerchOrderPanel({ product }: { product: MerchProduct }) {
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-black/45">
           Beyond Code essentials
         </p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.01em] text-ink sm:text-4xl">
           {product.name}
         </h2>
         <p className="mt-4 max-w-lg leading-relaxed text-black/60">
@@ -109,7 +109,7 @@ export function MerchOrderPanel({ product }: { product: MerchProduct }) {
                   aria-label={`${image.color} product view ${index + 1}`}
                   aria-pressed={selectedImageIndex === index}
                   onClick={() => setSelectedImageIndex(index)}
-                  className={`relative aspect-square overflow-hidden rounded-xl border bg-paper transition ${
+                  className={`relative aspect-square overflow-hidden rounded border bg-paper transition ${
                     selectedImageIndex === index
                       ? 'border-ink ring-2 ring-ink'
                       : 'border-black/10 hover:border-black/40'

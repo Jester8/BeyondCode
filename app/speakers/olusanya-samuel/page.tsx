@@ -27,10 +27,10 @@ export default function OlusanyaSamuelPage() {
               <ArrowLeftIcon className="h-3.5 w-3.5 shrink-0" />
               All speakers
             </Link>
-            <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+            <p className="mt-7 font-mono text-xs font-medium uppercase tracking-[0.18em] text-lime">
               Convener and host
             </p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">
+            <h1 className="mt-4 text-5xl font-extrabold leading-[0.98] tracking-[-0.01em] text-white sm:text-7xl">
               Olusanya
               <br />
               Samuel A.
@@ -47,7 +47,7 @@ export default function OlusanyaSamuelPage() {
               <ButtonLink href="/register">Join us at Beyond Code</ButtonLink>
             </div>
           </div>
-          <Reveal className="relative mx-auto aspect-[0.8] w-full max-w-sm overflow-hidden rounded-[2rem] bg-white shadow-card">
+          <Reveal className="relative mx-auto aspect-[0.8] w-full max-w-sm overflow-hidden rounded-md bg-white shadow-card">
             <Image
               src="/assets/sam-web.jpg"
               alt="Olusanya Samuel"
@@ -63,7 +63,7 @@ export default function OlusanyaSamuelPage() {
       <section className="py-14 sm:py-20">
         <Container>
           <Reveal>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-violet">
               At a glance
             </p>
           </Reveal>
@@ -87,10 +87,10 @@ export default function OlusanyaSamuelPage() {
       <section className="bg-paper py-16 sm:py-24">
         <Container className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <Reveal>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-violet">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-violet">
               About Olusanya
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.01em] text-ink sm:text-5xl">
               From the first idea to production.
             </h2>
           </Reveal>

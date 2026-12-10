@@ -63,7 +63,7 @@ export default async function PartnerOpportunityPage({
           </Link>
 
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
-            <aside className="self-start overflow-hidden rounded-3xl border border-black/[0.07] bg-white">
+            <aside className="self-start overflow-hidden rounded-md border border-black/[0.07] bg-white">
               <PartnerLogoPlaceholder opportunity={opportunity} />
               <div className="p-6 sm:p-8">
                 <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-tangerine">
@@ -79,7 +79,7 @@ export default async function PartnerOpportunityPage({
             </aside>
 
             <div>
-              <div className="mb-8 rounded-3xl bg-paper p-6 sm:p-8">
+              <div className="mb-8 rounded-md bg-paper p-6 sm:p-8">
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet">
                   Partnership outline
                 </p>
@@ -93,7 +93,7 @@ export default async function PartnerOpportunityPage({
                 {sections.map((section, index) => (
                   <section
                     key={section.title}
-                    className="rounded-3xl border border-black/[0.08] bg-white p-6 sm:p-8"
+                    className="rounded-md border border-black/[0.08] bg-white p-6 sm:p-8"
                   >
                     <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet">
                       0{index + 1}

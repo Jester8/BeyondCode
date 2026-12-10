@@ -7,7 +7,7 @@ import {
 export function MerchBundleFeature({ className = '' }: { className?: string }) {
   return (
     <article
-      className={`grid gap-7 rounded-3xl bg-ink p-6 text-white sm:p-8 md:grid-cols-[1fr_auto] md:items-end ${className}`}
+      className={`grid gap-7 rounded-md bg-ink p-6 text-white sm:p-8 md:grid-cols-[1fr_auto] md:items-end ${className}`}
     >
       <div>
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-lime">

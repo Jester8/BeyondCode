@@ -36,7 +36,7 @@ export function ConversationFlipCard({
         }}
       >
         <span
-          className="conversation-flip-face overflow-hidden rounded-2xl bg-ink sm:rounded-3xl"
+          className="conversation-flip-face overflow-hidden rounded-md bg-ink sm:rounded-md"
           aria-hidden={flipped || undefined}
         >
           <Image
@@ -48,7 +48,7 @@ export function ConversationFlipCard({
           />
         </span>
         <span
-          className="conversation-flip-face conversation-flip-back overflow-hidden rounded-2xl bg-ink sm:rounded-3xl"
+          className="conversation-flip-face conversation-flip-back overflow-hidden rounded-md bg-ink sm:rounded-md"
           aria-hidden={!flipped || undefined}
         >
           <Image

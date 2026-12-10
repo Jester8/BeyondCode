@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource/sen/400.css';
+import '@fontsource/sen/600.css';
+import '@fontsource/sen/700.css';
+import '@fontsource/sen/800.css';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import './globals.css';
 import { SiteFooter } from '@/components/site';
 import { SiteHeader } from '@/components/site-header';
@@ -18,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#07070A',
 };
 
 export default function RootLayout({

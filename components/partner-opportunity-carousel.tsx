@@ -38,7 +38,7 @@ export function PartnerLogoPlaceholder({
         compact ? 'aspect-[1.25] md:aspect-auto' : 'aspect-[1.4] md:aspect-auto'
       }`}
     >
-      <div className="relative grid h-20 w-20 place-items-center rounded-2xl border border-white/20 bg-white/[0.04] text-center text-white">
+      <div className="relative grid h-20 w-20 place-items-center rounded-md border border-white/20 bg-white/[0.04] text-center text-white">
         <span className="text-[10px] font-extrabold uppercase leading-tight tracking-[0.14em]">
           Your
           <br />
@@ -199,7 +199,7 @@ export function PartnerOpportunityCarousel({
                 >
                   Open opportunity
                 </span>
-                <span className="text-xl font-extrabold uppercase leading-tight tracking-[-0.03em]">
+                <span className="text-xl font-extrabold uppercase leading-tight tracking-[-0.01em]">
                   {opportunity.title}
                 </span>
                 <span

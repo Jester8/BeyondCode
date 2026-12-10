@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal } from '@/components/reveal';
-import { KineticTitle } from '@/components/kinetic-title';
+import { HeroStage } from '@/components/hero-stage';
 import { ArrowUpRightIcon } from '@/components/icons';
 import { MerchBundleFeature } from '@/components/merch-bundle-feature';
 import { merchProducts } from '@/components/merch-products';
@@ -28,56 +28,11 @@ const reasons = [
 export default function HomePage() {
   return (
     <main id="main-content">
-      <section       className="home-hero relative flex min-h-[680px] items-center justify-center overflow-hidden bg-ink px-0 pb-16 pt-[118px] text-center text-white sm:px-8 sm:pt-[205px]">
-        <div aria-hidden="true" className="absolute inset-0">
-          <Image
-            src="/assets/business-of-tech-event.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-contain object-center opacity-65 sm:object-right"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/55 to-ink/90" />
-        </div>
-        <Container className="relative z-10 flex flex-col items-center">
-          <KineticTitle />
-          <div className="mt-6 hidden flex-wrap justify-center gap-2 sm:flex">
-            {['Saturday 3 April 2027', '11:00am – 3:00pm', 'Ibadan, Oyo State'].map(
-              (detail, index) => (
-                <span
-                  key={detail}
-                  className={`rounded-md px-4 py-2 text-[11px] font-extrabold uppercase tracking-wide text-ink sm:text-sm ${
-                    index === 0
-                      ? 'bg-lime'
-                      : index === 1
-                        ? 'bg-tangerine text-white'
-                        : 'bg-white'
-                  }`}
-                >
-                  {detail}
-                </span>
-              ),
-            )}
-          </div>
-          <p className="hero-entrance-delayed mt-7 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Everything that happens after the code. A day for tech professionals
-            to trade real numbers, honest feedback and useful introductions.
-          </p>
-          <div className="hero-entrance-delayed mt-8 grid w-full max-w-[360px] grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:gap-3">
-            <ButtonLink href="/register" fullWidth>
-              Reserve your seat
-            </ButtonLink>
-            <ButtonLink href="/programme" secondary fullWidth onDark>
-              Explore the programme
-            </ButtonLink>
-          </div>
-        </Container>
-      </section>
+      <HeroStage />
 
       <section
         aria-label="Beyond Code topics"
-        className="hidden border-y border-white/10 bg-ink py-5 text-white sm:block"
+        className="border-b border-white/10 bg-ink py-4 text-white"
       >
         <p className="sr-only">
           Markets, product, trust, money, communication, technology and people.
@@ -87,13 +42,17 @@ export default function HomePage() {
             {[0, 1].map((copy) => (
               <div
                 key={copy}
-                className="flex shrink-0 items-center gap-6 px-6 text-sm font-extrabold uppercase tracking-[0.16em] text-white sm:gap-9 sm:px-9 sm:text-base"
+                className="flex shrink-0 items-center gap-8 px-8 font-display text-lg font-bold uppercase tracking-[0.06em] text-white/85 sm:text-2xl"
               >
-                {['Markets', 'Product', 'Trust', 'Money', 'Communication', 'People'].map(
-                  (topic) => (
-                    <span key={topic} className="flex items-center gap-6 sm:gap-9">
+                {['Markets', 'Product', 'Trust', 'Money', 'Communication', 'AI', 'People', 'Ethics'].map(
+                  (topic, index) => (
+                    <span key={topic} className="flex items-center gap-8">
                       {topic}
-                    <span className="h-2 w-2 rounded-full bg-lime" />
+                      <span
+                        className={`h-2 w-2 ${
+                          ['bg-lime', 'bg-tangerine', 'bg-violet'][index % 3]
+                        }`}
+                      />
                     </span>
                   ),
                 )}
@@ -103,30 +62,63 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="The event in numbers" className="border-y border-white/10 bg-ink text-white">
-        <Container className="grid grid-cols-3 gap-3 py-8 sm:gap-6 sm:py-10">
-          {[
-            ['4', 'Hours'],
-            ['4', 'Sessions'],
-            ['5', 'Guest speakers'],
-          ].map(([number, label]) => (
-            <Reveal key={label}>
-              <p className="text-4xl font-extrabold tracking-[-0.06em] text-white sm:text-5xl">
-                {number}
-              </p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-lime">
-                {label}
+      <section className="relative overflow-hidden py-16 sm:py-28">
+        <div aria-hidden="true" className="tech-grid-light absolute inset-0 [mask-image:linear-gradient(180deg,#000,transparent_70%)]" />
+        <Container className="relative grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <Reveal>
+              <SectionHeading eyebrow="01 — What is Beyond Code">
+                Code is half the job. The rest is business.
+              </SectionHeading>
+            </Reveal>
+            <Reveal delay={80}>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-black/60 sm:text-lg">
+                Beyond Code is a one-day gathering for developers, designers,
+                founders and operators who want to understand markets, price
+                their work, earn trust and sell what they build, with real
+                numbers and honest conversations.
               </p>
             </Reveal>
-          ))}
+            <div className="mt-10 grid grid-cols-3 border-y border-line">
+              {[
+                ['04', 'Hours'],
+                ['04', 'Sessions'],
+                ['05', 'Guest voices'],
+              ].map(([number, label], index) => (
+                <Reveal key={label} delay={index * 60}>
+                  <div className={`py-6 ${index > 0 ? 'border-l border-line pl-5 sm:pl-8' : ''}`}>
+                    <p className="font-display text-4xl font-bold text-ink sm:text-6xl">
+                      {number}
+                    </p>
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-black/50 sm:text-xs">
+                      {label}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <Reveal delay={120}>
+            <figure className="bracket-frame relative aspect-[1.53] overflow-hidden rounded-md bg-violet">
+              <Image
+                src="/assets/brand/poster-binoculars.png"
+                alt="Beyond Code poster: hands holding binoculars behind the Beyond Code wordmark"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-0 left-0 bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-lime">
+                fig.01 — look beyond the code
+              </figcaption>
+            </figure>
+          </Reveal>
         </Container>
       </section>
-
       <section className="py-16 sm:py-24">
         <Container>
           <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
             <Reveal>
-              <SectionHeading eyebrow="Inside the room">
+              <SectionHeading eyebrow="02 — Inside the room">
                 Come for the insight. Leave with people in your corner.
               </SectionHeading>
             </Reveal>
@@ -140,38 +132,38 @@ export default function HomePage() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-[1.2fr_0.8fr]">
             <Reveal>
-              <figure className="group relative min-h-[300px] overflow-hidden rounded-3xl bg-paper sm:min-h-[390px]">
+              <figure className="bracket-frame group relative min-h-[300px] overflow-hidden rounded-md bg-paper sm:min-h-[390px]">
                 <Image
                   src="/assets/workshop-collaboration.jpg"
                   alt="Technology professionals collaborating around a laptop"
                   fill
                   sizes="(max-width: 768px) 100vw, 58vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  className="object-cover grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-6 pt-20 text-white sm:p-8 sm:pt-24">
-                  <span className="text-xs font-bold uppercase tracking-widest text-lime">
-                    Learn by doing
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20 text-white sm:p-8 sm:pt-24">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-lime">
+                    [01] Learn by doing
                   </span>
-                  <p className="mt-2 max-w-md text-2xl font-extrabold leading-tight sm:text-3xl">
+                  <p className="mt-2 max-w-md font-display text-2xl font-bold uppercase leading-tight sm:text-3xl">
                     Ideas get sharper when you work through them together.
                   </p>
                 </figcaption>
               </figure>
             </Reveal>
             <Reveal delay={90}>
-              <figure className="group relative min-h-[300px] overflow-hidden rounded-3xl bg-paper sm:min-h-[390px]">
+              <figure className="bracket-frame group relative min-h-[300px] overflow-hidden rounded-md bg-paper sm:min-h-[390px]">
                 <Image
                   src="/assets/event-networking.jpg"
                   alt="Attendees meeting and sharing ideas during a technology event"
                   fill
                   sizes="(max-width: 768px) 100vw, 38vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  className="object-cover grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-6 pt-20 text-white">
-                  <span className="text-xs font-bold uppercase tracking-widest text-lime">
-                    Meet your people
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20 text-white">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-lime">
+                    [02] Meet your people
                   </span>
-                  <p className="mt-2 text-2xl font-extrabold leading-tight">
+                  <p className="mt-2 font-display text-2xl font-bold uppercase leading-tight">
                     Make the introduction that opens the next door.
                   </p>
                 </figcaption>
@@ -181,10 +173,10 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-16 sm:py-24">
+      <section className="border-y border-line bg-white py-16 sm:py-24">
         <Container>
           <Reveal>
-            <SectionHeading eyebrow="A day with purpose">
+            <SectionHeading eyebrow="03 — The programme">
               Four sessions, one honest conversation.
             </SectionHeading>
           </Reveal>
@@ -205,7 +197,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/programme"
-            className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-violet transition hover:gap-3"
+            className="mt-7 inline-flex min-h-11 items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-violet transition hover:gap-3"
           >
             See the full programme <ArrowUpRightIcon />
           </Link>
@@ -216,13 +208,13 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-5">
             <Reveal>
-              <SectionHeading eyebrow="Why attend">
+              <SectionHeading eyebrow="04 — Why attend">
                 Built to get people talking.
               </SectionHeading>
             </Reveal>
             <Link
               href="/about#why"
-              className="inline-flex items-center gap-2 text-sm font-bold text-violet transition hover:text-tangerine"
+              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-violet transition hover:text-tangerine"
             >
               Why people come <ArrowUpRightIcon />
             </Link>
@@ -233,7 +225,7 @@ export default function HomePage() {
                 <FeatureCard
                   number={number}
                   title={title}
-                  accent={index === 2 ? 'lime' : 'violet'}
+                  accent={(['violet', 'tangerine', 'lime', 'violet'] as const)[index]}
                 >
                   {copy}
                 </FeatureCard>
@@ -247,19 +239,16 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-5">
             <Reveal>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
-                Guest speakers
-              </p>
-              <h2 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl">
+              <SectionHeading eyebrow="05 — Speakers" onDark>
                 Meet the people behind the ideas.
-              </h2>
+              </SectionHeading>
             </Reveal>
             <Link
               href="/speakers"
-              className="group inline-flex items-center gap-3 text-sm font-bold text-white transition hover:text-lime"
+              className="group inline-flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-white transition hover:text-lime"
             >
               View all speakers
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-white/30 transition group-hover:border-lime">
+              <span className="grid h-10 w-10 place-items-center rounded-sm border border-white/30 transition group-hover:border-lime">
                 <ArrowUpRightIcon />
               </span>
             </Link>
@@ -270,15 +259,12 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-ink py-16 text-white sm:py-24">
+      <section className="border-t border-white/10 bg-ink py-16 text-white sm:py-24">
         <Container className="grid items-center gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
           <Reveal>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
-              Beyond Code Conversations
-            </p>
-            <h2 className="mt-4 max-w-xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl">
+            <SectionHeading eyebrow="06 — Conversations" onDark>
               Beyond Code Conversations with Sam.
-            </h2>
+            </SectionHeading>
             <p className="mt-5 max-w-xl leading-relaxed text-white/65 sm:text-lg">
               What to expect: candid conversations on tech news, the people
               behind the code, real wins and losses, building with AI, selling
@@ -288,7 +274,7 @@ export default function HomePage() {
               href="https://www.youtube.com/@Olusanyasam"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-lime transition hover:text-white"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-lime transition hover:text-white"
             >
               Visit the YouTube channel <ArrowUpRightIcon />
             </a>
@@ -310,12 +296,9 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-ink">
-                Beyond Code merch
-              </p>
-              <h2 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-5xl">
+              <SectionHeading eyebrow="07 — Merch">
                 A little piece of the room.
-              </h2>
+              </SectionHeading>
               <p className="mt-4 max-w-xl leading-relaxed text-black/60">
                 Choose a color on any product page and order directly through
                 WhatsApp.
@@ -329,7 +312,7 @@ export default function HomePage() {
                 key={product.name}
                 href={`/merch/${product.slug}`}
                   aria-label={`Order Beyond Code ${product.name}; choose a color`}
-                className="group overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:rounded-3xl"
+                className="group overflow-hidden rounded-md border border-line bg-white transition hover:-translate-y-1 hover:border-ink/25"
               >
                 <div className="relative aspect-[1.2] overflow-hidden bg-paper sm:aspect-[1.47]">
                   <Image
@@ -348,10 +331,10 @@ export default function HomePage() {
                   <h3 className="text-sm font-extrabold text-ink sm:text-lg">
                     {product.name}
                   </h3>
-                  <p className="mt-1 text-xs font-bold text-ink sm:text-sm">
+                  <p className="mt-1 font-mono text-xs text-black/60 sm:text-sm">
                     {product.price}
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink sm:text-xs">
+                  <span className="mt-3 inline-flex items-center gap-1 whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-violet sm:text-xs">
                     Order now
                     <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
@@ -367,12 +350,9 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
-                Sponsors & partners
-              </p>
-              <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl">
+              <SectionHeading eyebrow="08 — Sponsors & partners" onDark>
                 Open ways to be part of the room.
-              </h2>
+              </SectionHeading>
               <p className="mt-4 max-w-2xl leading-relaxed text-white/60">
                 Meet our partners making the events possible.
               </p>
@@ -385,29 +365,29 @@ export default function HomePage() {
       </section>
 
       <section className="py-16 sm:py-24">
-        <Container className="relative overflow-hidden rounded-none bg-ink px-7 py-12 text-white sm:rounded-[2rem] sm:px-14 sm:py-16">
+        <Container>
+          <div className="relative overflow-hidden rounded-md border border-line bg-white px-7 py-12 sm:px-14 sm:py-16">
+          <div aria-hidden="true" className="tech-grid-light absolute inset-0 [mask-image:linear-gradient(90deg,transparent,#000)]" />
           <div className="relative z-10 grid items-end gap-8 md:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
-                Get involved
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.04em] sm:text-5xl">
+              <SectionHeading eyebrow="Get involved">
                 Sponsor. Partner. Be a part.
-              </h2>
-              <p className="mt-4 text-white/75">
+              </SectionHeading>
+              <p className="mt-4 text-black/60">
                 Help shape an event for the people building Nigeria’s
                 technology community.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/partners">Explore opportunities</ButtonLink>
-              <a
+              <ButtonLink
                 href="mailto:samuelolu407@gmail.com?subject=Beyond%20Code%20partnership"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/35 px-6 text-sm font-bold text-white transition hover:bg-white/10"
+                secondary
               >
                 Talk to the team
-              </a>
+              </ButtonLink>
             </div>
+          </div>
           </div>
         </Container>
       </section>

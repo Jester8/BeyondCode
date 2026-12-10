@@ -150,10 +150,10 @@ export default function TeamPage() {
 
       <section className="overflow-hidden bg-ink py-16 text-white sm:py-24">
         <Container>
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-lime">
             The people behind Beyond Code
           </p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl">
+          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.01em] text-white sm:text-6xl">
             Meet the team bringing the room together.
           </h2>
           <p className="sr-only">
@@ -183,10 +183,10 @@ export default function TeamPage() {
 
       <section className="overflow-hidden bg-ink py-16 text-white sm:py-24">
         <Container>
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-lime">
             Team Leads
           </p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl">
+          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.01em] text-white sm:text-5xl">
             Meet the team leads.
           </h2>
           <p className="sr-only">

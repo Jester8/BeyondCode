@@ -32,7 +32,7 @@ export default function ProgrammePage() {
             ['Venue', 'Ibadan, Oyo State · to be confirmed'],
           ].map(([label, value], index) => (
             <Reveal key={label} delay={index * 70}>
-              <div className="rounded-3xl border border-black/[0.07] bg-paper p-6">
+              <div className="rounded-md border border-black/[0.07] bg-paper p-6">
                 <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-violet">
                   {label}
                 </p>
@@ -46,7 +46,7 @@ export default function ProgrammePage() {
       <section className="pb-12 sm:pb-16">
         <Container>
           <Reveal>
-            <figure className="group relative min-h-[280px] overflow-hidden rounded-3xl bg-paper sm:min-h-[390px]">
+            <figure className="group relative min-h-[280px] overflow-hidden rounded-md bg-paper sm:min-h-[390px]">
               <Image
                 src="/assets/workshop-collaboration.jpg"
                 alt="A small team of tech professionals collaborating around a laptop"

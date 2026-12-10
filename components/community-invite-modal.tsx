@@ -41,15 +41,15 @@ export function CommunityInviteModal() {
       onClick={(event) => {
         if (event.target === event.currentTarget) dismiss();
       }}
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-visible rounded-3xl bg-transparent p-0 text-ink backdrop:bg-black/65 backdrop:backdrop-blur-sm"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-visible rounded-md bg-transparent p-0 text-ink backdrop:bg-black/65 backdrop:backdrop-blur-sm"
     >
-      <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-white shadow-card">
+      <div className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-md bg-white shadow-card">
         <button
           type="button"
           aria-label="Close community invitation"
           autoFocus
           onClick={dismiss}
-          className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-card transition hover:bg-lime focus-visible:outline-violet"
+          className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-sm bg-white text-ink shadow-card transition hover:bg-lime focus-visible:outline-violet"
         >
           <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 20 20" fill="none">
             <path
@@ -96,7 +96,7 @@ export function CommunityInviteModal() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismiss}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-extrabold text-white transition hover:bg-violet sm:w-auto"
+            className="chamfer-sm mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-lime px-6 font-display text-sm font-bold uppercase tracking-[0.08em] text-ink transition hover:bg-[#a9e01a] sm:w-auto"
           >
             Join the WhatsApp community <ArrowUpRightIcon />
           </a>

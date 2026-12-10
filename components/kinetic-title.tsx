@@ -25,7 +25,7 @@ export function KineticTitle() {
     <>
       <h1
         aria-label="Beyond Code"
-        className="mt-7 text-[clamp(4rem,13vw,9rem)] font-extrabold leading-[0.86] tracking-[-0.075em] text-white"
+        className="mt-7 text-[clamp(4rem,13vw,9rem)] font-extrabold leading-[0.86] tracking-[-0.01em] text-white"
       >
         <span className="block" aria-hidden="true">
           {word('Beyond', 0.08)}

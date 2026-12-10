@@ -2,8 +2,8 @@ import Image from 'next/image';
 
 export function OfficialMediaPartner() {
   return (
-    <article className="grid gap-5 rounded-3xl border border-black/[0.08] bg-white p-4 text-ink sm:grid-cols-[200px_1fr] sm:items-center sm:p-5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+    <article className="grid gap-5 rounded-md border border-black/[0.08] bg-white p-4 text-ink sm:grid-cols-[200px_1fr] sm:items-center sm:p-5">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-white">
         <Image
           src="/assets/dave-adullam.png"
           alt="Dave Adullam"

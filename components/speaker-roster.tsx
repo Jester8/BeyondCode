@@ -36,6 +36,14 @@ const speakers: Speaker[] = [
     accent: 'bg-[#FF6547]',
   },
   {
+    name: 'Emmanuel Tope',
+    role: 'Ecosystem Builder, Toronet · The Build: Shipping Faster with AI',
+    category: 'Confirmed speaker',
+    image: '/assets/emmanuel-tope.jpg',
+    href: '/speakers/emmanuel-tope',
+    accent: 'bg-[#C7C9F5]',
+  },
+  {
     name: 'More voices coming soon',
     role: 'Stay tuned for the next announcement.',
     category: 'Guest speaker',
@@ -87,7 +95,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
             </span>
             <div className="absolute inset-x-7 bottom-8">
               <span className="mb-3 block h-1 w-12 bg-ink/60" />
-              <p className="max-w-[8ch] text-4xl font-extrabold uppercase leading-[0.86] tracking-[-0.06em] text-ink sm:text-5xl">
+              <p className="max-w-[8ch] text-4xl font-extrabold uppercase leading-[0.86] tracking-[-0.01em] text-ink sm:text-5xl">
                 To be announced
               </p>
             </div>

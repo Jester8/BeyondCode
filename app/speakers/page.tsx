@@ -11,7 +11,7 @@ import {
 export const metadata = {
   title: 'Speakers',
   description:
-    'Meet Beyond Code 2027 convener Olusanya Samuel, guest speaker Tope James, and upcoming speakers.',
+    'Meet Beyond Code 2027 convener Olusanya Samuel, guest speakers Tope James and Emmanuel Tope, and upcoming speakers.',
 };
 
 export default function SpeakersPage() {
@@ -19,17 +19,17 @@ export default function SpeakersPage() {
     <main id="main-content">
       <PageIntro
         eyebrow="Guest speakers"
-        title="Two confirmed voices. More to come."
-        description="Meet our convener and guest speaker, and see who else is joining the room at Beyond Code 2027."
+        title="Three confirmed voices. More to come."
+        description="Meet our convener and guest speakers, and see who else is joining the room at Beyond Code 2027."
       />
 
       <section className="bg-ink py-16 text-white sm:py-24">
         <Container>
           <Reveal>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-lime">
               01 — Speakers
             </p>
-            <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl">
+            <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.02] tracking-[-0.01em] text-white sm:text-6xl">
               Meet the voices joining the conversation.
             </h2>
           </Reveal>
@@ -49,7 +49,7 @@ export default function SpeakersPage() {
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {[
               ['Perception Marketing', 'A brand and growth strategist on positioning, naira pricing, brand signals and social proof, with a live audit of attendee products.'],
-              ['The Build: Shipping Faster with AI', 'A senior engineer builds a working feature live with AI tools, and shows where AI saves hours and where it gets things wrong.'],
+              ['The Build: Shipping Faster with AI', 'Emmanuel Tope builds a working feature live with AI tools, and shows where AI saves hours and where it gets things wrong.'],
               ['Communication and Ethics', 'A founder or operator on proposals that get replies, honest expectations, and the hard calls on data and money.'],
               ['The Honest Panel', 'Four practitioners on building, selling and surviving in Nigerian tech, moderated by Sam.'],
             ].map(([title, copy], index) => (

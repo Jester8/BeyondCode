@@ -34,7 +34,7 @@ export default function AboutPage() {
       <section className="py-12 sm:py-16">
         <Container>
           <Reveal>
-            <figure className="group relative min-h-[280px] overflow-hidden rounded-3xl bg-paper sm:min-h-[410px]">
+            <figure className="group relative min-h-[280px] overflow-hidden rounded-md bg-paper sm:min-h-[410px]">
               <Image
                 src="/assets/event-networking.jpg"
                 alt="Attendees sharing ideas and making connections at a technology event"

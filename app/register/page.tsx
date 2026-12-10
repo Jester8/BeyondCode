@@ -48,7 +48,7 @@ export default function RegisterPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-8 rounded-[2rem] bg-ink p-7 text-white sm:p-12">
+          <Reveal className="mt-8 rounded-md bg-ink p-7 text-white sm:p-12">
             <Eyebrow>Pick how you want to reach us</Eyebrow>
             <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
               Ready to be in the room?
