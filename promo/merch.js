@@ -1,7 +1,7 @@
 /*
  * Beyond Code 2027 — merch drop film.
  *
- * 30 s at 128 BPM (16 bars). Drawn on a 1920×1080 canvas as a pure function
+ * 33.75 s at 128 BPM (18 bars). Drawn on a 1920×1080 canvas as a pure function
  * of time (`draw(t)`), with a synthesised afro-house soundtrack locked to the
  * same grid. `node render.mjs merch` exports it to MP4.
  *
@@ -10,7 +10,7 @@
 'use strict';
 const W = 1920;
 const H = 1080;
-const DURATION = 30;
+const DURATION = (60 / 128) * 4 * 18; // 18 bars at 128 BPM = 33.75 s
 const BEAT = 60 / 128; // 128 BPM
 const BAR = BEAT * 4;
 
@@ -350,19 +350,35 @@ const IMAGES = {
   bottles: 'bottles',
   jotter: 'jotter-navy',
   pens: 'pen-colors',
+  hoodie: 'hoodie-navy.jpg',
+  hoodieBlack: 'hoodie-black.jpg',
+  hoodieWhite: 'hoodie-white.jpg',
+  polo: 'polo-navy.jpg',
+  poloBlack: 'polo-black.jpg',
+  poloWhite: 'polo-white.jpg',
 };
 
-/** Draw `img` to cover the box (x, y, w, h); `src` optionally picks a sub-rect. */
-function cover(img, x, y, w, h, { zoom = 1, fx = 0.5, fy = 0.5, src = null } = {}) {
-  const [sx0, sy0, sw0, sh0] = src ?? [0, 0, img.width, img.height];
-  const s = Math.max(w / sw0, h / sh0) * zoom;
-  const dw = sw0 * s;
-  const dh = sh0 * s;
+/** Largest [w, h] with the image's own aspect ratio that fits in maxW × maxH. */
+function fitSize(img, maxW, maxH) {
+  const s = Math.min(maxW / img.width, maxH / img.height);
+  return [img.width * s, img.height * s];
+}
+
+/**
+ * Draw the whole image (never cropped) centred at (cx, cy), w × h, inside a
+ * white frame with a drop shadow. Transform with `scale` / `rot` (degrees).
+ */
+function framedPhoto(img, cx, cy, w, h, { frame = 12, scale = 1, rot = 0, alpha = 1 } = {}) {
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(x, y, w, h);
-  ctx.clip();
-  ctx.drawImage(img, sx0, sy0, sw0, sh0, x + (w - dw) * fx, y + (h - dh) * fy, dw, dh);
+  ctx.globalAlpha *= alpha;
+  ctx.translate(cx, cy);
+  ctx.rotate((rot * Math.PI) / 180);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(-w / 2 - frame + 22, -h / 2 - frame + 26, w + frame * 2, h + frame * 2);
+  ctx.fillStyle = C.white;
+  ctx.fillRect(-w / 2 - frame, -h / 2 - frame, w + frame * 2, h + frame * 2);
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
@@ -486,40 +502,42 @@ function sceneCount(lt, t) {
 
 // 2 – 4 bars · the collection
 function sceneCollection(lt, t) {
-  ctx.fillStyle = '#C9C8CB';
-  ctx.fillRect(0, 0, W, H);
-  cover(IMG.collection, 0, 0, W, H, { zoom: 1.14 - 0.1 * eOut(prog(lt, 0, BAR * 2)), fx: 0.62, fy: 0.45 });
-  const g = ctx.createLinearGradient(0, 0, W * 0.75, 0);
-  g.addColorStop(0, 'rgba(7,7,10,0.92)');
-  g.addColorStop(0.55, 'rgba(7,7,10,0.55)');
-  g.addColorStop(1, 'rgba(7,7,10,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
-  text('// THE BEYOND CODE COLLECTION', 120, 250, { font: FONT.mono(26), color: C.lime, spacing: 4, alpha: prog(lt, 0.1, 0.4) });
+  background(t, { aurora: 0.7, grid: 0.8 });
+  const [pw, ph] = fitSize(IMG.collection, 1130, 760);
+  const enter = eOutExpo(prog(lt, 0, 0.5));
+  framedPhoto(IMG.collection, W - 90 - pw / 2 + (1 - enter) * 300, H / 2, pw, ph, {
+    scale: 1.04 - 0.04 * eOut(prog(lt, 0, BAR * 2)), alpha: clamp(enter * 2),
+  });
+  text('// THE BEYOND CODE COLLECTION', 110, 300, { font: FONT.mono(24), color: C.lime, spacing: 4, alpha: prog(lt, 0.1, 0.4) });
   const words = [['WEAR', C.white], ['WHAT', C.white], ['YOU', C.lime], ['BUILD.', C.lime]];
   words.forEach(([w, col], k) => {
     const at = k * BEAT * 2;
-    wipeText(w, 110, 450 + k * 175, 190, prog(lt, at, at + 0.35), { color: col });
+    wipeText(w, 104, 480 + k * 150, 158, prog(lt, at, at + 0.35), { color: col });
   });
-  sticker('7 PIECES · 2027', 1500, 920, { bg: C.tangerine, fg: C.white, rot: -5, p: prog(lt, BEAT * 6, BEAT * 7), size: 30 });
+  sticker(`0${PRODUCTS.length} PIECES · 2027`, W - 300, H / 2 + ph / 2 + 70, { bg: C.tangerine, fg: C.white, rot: -4, p: prog(lt, BEAT * 6, BEAT * 7), size: 28 });
 }
 
 const PRODUCTS = [
   { key: 'tee', name: 'T-SHIRTS', line: 'Logo tees in navy, black and white.', price: '8,000', bg: C.violet,
-    colors: [['NAVY', '#101C35'], ['BLACK', '#07070A'], ['WHITE', '#FFFFFF']], fx: 0.5, fy: 0.45, zoom: 1.15 },
-  { key: 'hat', name: 'BUCKET HATS', line: 'Everyday bucket hats, black or white.', price: '5,000', bg: C.tangerine,
-    colors: [['WHITE', '#FFFFFF'], ['BLACK', '#07070A']], fx: 0.5, fy: 0.5, zoom: 1.05 },
-  { key: 'tote', name: 'TOTE BAGS', line: 'Totes in navy, black, white and natural.', price: '4,000', bg: '#101C35',
-    colors: [['NAVY', '#101C35'], ['BLACK', '#07070A'], ['WHITE', '#FFFFFF'], ['NATURAL', '#E8DCC7']], fx: 0.5, fy: 0.5, zoom: 1.0 },
+    colors: [['NAVY', '#101C35'], ['BLACK', '#07070A'], ['WHITE', '#FFFFFF']] },
+  { key: 'hoodie', name: 'HOODIES', line: 'Heavyweight hoodies with the full-colour logo.', price: '15,000', bg: C.tangerine,
+    colors: [['NAVY', '#101C35'], ['BLACK', '#07070A'], ['WHITE', '#FFFFFF']] },
+  { key: 'polo', name: 'POLO SHIRTS', line: 'Piqué polos with an embroidered chest logo.', price: '15,000', bg: '#101C35',
+    colors: [['NAVY', '#101C35'], ['BLACK', '#07070A'], ['WHITE', '#FFFFFF']],
+    sticker: C.lime, bracket: C.lime },
+  { key: 'hat', name: 'BUCKET HATS', line: 'Everyday bucket hats, black or white.', price: '5,000', bg: C.violet,
+    colors: [['WHITE', '#FFFFFF'], ['BLACK', '#07070A']] },
+  { key: 'tote', name: 'TOTE BAGS', line: 'Totes in navy, black, white and natural.', price: '5,000', bg: C.tangerine,
+    colors: [['NAVY', '#101C35'], ['BLACK', '#07070A'], ['WHITE', '#FFFFFF'], ['NATURAL', '#E8DCC7']] },
   { key: 'bottles', name: 'BOTTLES', line: 'Reusable branded bottles, two finishes.', price: '10,000', bg: C.ink,
-    colors: [['WHITE', '#FFFFFF'], ['BLACK', '#07070A']], fx: 0.5, fy: 0.5, zoom: 1.05 },
-  { key: 'jotter', name: 'JOTTERS', line: 'Wire-bound jotters in white and navy.', price: '3,000', bg: C.tangerine,
-    colors: [['WHITE', '#FFFFFF'], ['NAVY', '#101C35']], fx: 0.5, fy: 0.5, zoom: 1.0 },
-  { key: 'pens', name: 'PENS', line: 'Branded pens in assorted colours.', price: 'FREE', bg: C.violet,
-    colors: [['NAVY', '#101C35'], ['WHITE', '#FFFFFF'], ['PURPLE', '#7C3AED']], fx: 0.5, fy: 0.5, zoom: 1.05 },
+    colors: [['WHITE', '#FFFFFF'], ['BLACK', '#07070A']], bracket: C.lime },
+  { key: 'jotter', name: 'JOTTERS', line: 'Wire-bound jotters in white and navy.', price: '3,000', bg: C.violet,
+    colors: [['WHITE', '#FFFFFF'], ['NAVY', '#101C35']] },
+  { key: 'pens', name: 'PENS', line: 'Branded pens in assorted colours.', price: 'FREE', bg: C.tangerine,
+    colors: [['NAVY', '#101C35'], ['WHITE', '#FFFFFF'], ['PURPLE', '#7C3AED']] },
 ];
 
-// 4 – 10 bars · one product per bar
+// 4 – 12 bars · one product per bar
 function sceneProduct(i, lt, t) {
   const p = PRODUCTS[i];
   const flip = i % 2 === 1;
@@ -533,30 +551,29 @@ function sceneProduct(i, lt, t) {
   marquee(p.name, 1020, 300, -700, C.white, 0.09, t + i, 3);
 
   // photo card
+  // photo card: the whole photo, sized to its own aspect ratio
   const img = IMG[p.key];
-  const cw = 900;
-  const ch = 760;
-  const cx = flip ? 140 : W - 140 - cw;
-  const cy = (H - ch) / 2 + 10;
+  const [cw, ch] = fitSize(img, 900, 760);
+  const slot = 900;
+  const cx = flip ? 140 + slot / 2 : W - 140 - slot / 2;
+  const cy = H / 2 + 10;
   const enter = eOutExpo(prog(lt, 0, 0.45));
   const punch = 1 + 0.025 * beatPulse(lt, 0);
+  const rot = (flip ? -1 : 1) * 3 * (1 - enter) + (flip ? 1.2 : -1.2);
+  const x = cx + (flip ? -1 : 1) * (1 - enter) * 1100;
+  framedPhoto(img, x, cy, cw, ch, { scale: punch, rot });
   ctx.save();
-  ctx.translate(cx + cw / 2 + (flip ? -1 : 1) * (1 - enter) * 1100, cy + ch / 2);
-  ctx.rotate(((flip ? -1 : 1) * 3 * (1 - enter) + (flip ? 1.2 : -1.2)) * Math.PI / 180);
+  ctx.translate(x, cy);
+  ctx.rotate((rot * Math.PI) / 180);
   ctx.scale(punch, punch);
-  ctx.fillStyle = 'rgba(0,0,0,0.35)';
-  ctx.fillRect(-cw / 2 + 22, -ch / 2 + 26, cw, ch);
-  ctx.fillStyle = C.white;
-  ctx.fillRect(-cw / 2 - 12, -ch / 2 - 12, cw + 24, ch + 24);
-  cover(img, -cw / 2, -ch / 2, cw, ch, { zoom: p.zoom + 0.06 * (1 - eOut(prog(lt, 0, BAR))), fx: p.fx, fy: p.fy });
-  brackets(-cw / 2 - 40, -ch / 2 - 40, cw + 80, ch + 80, 60, i === 2 || i === 3 ? C.lime : C.white, 5, enter);
+  brackets(-cw / 2 - 40, -ch / 2 - 40, cw + 80, ch + 80, 60, p.bracket ?? C.white, 5, enter);
   ctx.restore();
 
   // copy column
-  const tx = flip ? 140 + cw + 120 : 140;
+  const tx = flip ? 140 + slot + 120 : 140;
   const fg = C.white;
-  text(`ITEM 0${i + 1} / 06`, tx, 250, { font: FONT.mono(26), color: fg, alpha: 0.75 * prog(lt, 0.05, 0.3), spacing: 4 });
-  wipeText(p.name, tx - 4, 410, p.name.length > 9 ? 112 : 136, prog(lt, 0.08, 0.5), { color: fg });
+  text(`ITEM 0${i + 1} / 0${PRODUCTS.length}`, tx, 250, { font: FONT.mono(26), color: fg, alpha: 0.75 * prog(lt, 0.05, 0.3), spacing: 4 });
+  wipeText(p.name, tx - 4, 410, p.name.length > 9 ? 100 : p.name.length > 8 ? 112 : 136, prog(lt, 0.08, 0.5), { color: fg });
   const lines = wrap(p.line, FONT.body(34), 640);
   lines.forEach((l, k) => text(l, tx, 490 + k * 46, { font: FONT.body(34), color: fg, alpha: 0.85 * prog(lt, 0.25, 0.55) }));
 
@@ -572,7 +589,7 @@ function sceneProduct(i, lt, t) {
     const size = 92;
     const label = p.price === 'FREE' ? 'FREE' : `N${p.price}`;
     const w = measure(label, FONT.display(size)) + 90;
-    ctx.fillStyle = i === 2 ? C.lime : C.white;
+    ctx.fillStyle = p.sticker ?? C.white;
     chamferPath(0, -size * 0.95, w, size * 1.3, 22);
     ctx.fill();
     price(p.price, 45, 0, size, C.ink);
@@ -581,61 +598,57 @@ function sceneProduct(i, lt, t) {
   swatches(p.colors, tx, 860, prog(lt, BEAT * 2, BEAT * 3.2));
 }
 
-// 10 – 12 bars · colourway stutter, one cut per beat
+// 12 – 14 bars · colourway stutter, one cut per beat
 const COLOURWAYS = [
-  ['teeNavy', 'NAVY', '#101C35', C.white, 0.5, 0.4],
-  ['tee', 'BLACK', C.ink, C.white, 0.5, 0.4],
-  ['teeWhite', 'WHITE', C.white, C.ink, 0.5, 0.4],
-  ['toteNatural', 'NATURAL', '#E8DCC7', C.ink, 0.5, 0.5],
-  ['toteNavy', 'NAVY', '#101C35', C.white, 0.5, 0.5],
-  ['toteBlack', 'BLACK', C.ink, C.white, 0.5, 0.5],
-  ['hat', 'WHITE', C.white, C.ink, 0.25, 0.5],
-  ['tees', 'ALL OF THEM.', C.lime, C.ink, 0.5, 0.45],
+  ['hoodie', 'NAVY', '#101C35', C.white],
+  ['hoodieBlack', 'BLACK', C.ink, C.white],
+  ['hoodieWhite', 'WHITE', C.white, C.ink],
+  ['poloWhite', 'WHITE', C.white, C.ink],
+  ['polo', 'NAVY', '#101C35', C.white],
+  ['poloBlack', 'BLACK', C.ink, C.white],
+  ['toteNatural', 'NATURAL', '#E8DCC7', C.ink],
+  ['tees', 'ALL OF THEM.', C.lime, C.ink],
 ];
 function sceneColourways(lt, t) {
   const i = Math.min(COLOURWAYS.length - 1, Math.floor(lt / BEAT));
   const bl = lt - i * BEAT;
-  const [key, label, chip, chipFg, fx, fy] = COLOURWAYS[i];
-  ctx.fillStyle = '#C9C8CB';
-  ctx.fillRect(0, 0, W, H);
-  cover(IMG[key], 0, 0, W, H, { zoom: 1.12 - 0.06 * eOut(bl / BEAT), fx, fy });
-  ctx.fillStyle = 'rgba(7,7,10,0.18)';
-  ctx.fillRect(0, 0, W, H);
-  // header band
-  ctx.fillStyle = C.ink;
-  ctx.fillRect(0, 0, W, 130);
-  text('PICK YOUR COLOURWAY', 70, 88, { font: FONT.display(56), color: C.white, spacing: 4 });
+  const [key, label, chip, chipFg] = COLOURWAYS[i];
+  background(t, { aurora: 0.8, grid: 1 });
+  // the whole photo on the right, popping in on every cut
+  const [pw, ph] = fitSize(IMG[key], 1160, 860);
+  framedPhoto(IMG[key], W - 80 - 580, H / 2 + 20, pw, ph, { scale: 1 + 0.05 * Math.exp(-bl * 14), rot: i % 2 ? 1 : -1 });
+  // left column
+  text('PICK YOUR', 80, 250, { font: FONT.display(76), color: C.white, spacing: 3 });
+  text('COLOURWAY', 80, 336, { font: FONT.display(76), color: C.lime, spacing: 3 });
   for (let k = 0; k < COLOURWAYS.length; k++) {
     ctx.fillStyle = k <= i ? C.lime : 'rgba(255,255,255,0.2)';
-    ctx.fillRect(W - 70 - (COLOURWAYS.length - k) * 46, 58, 34, 14);
+    ctx.fillRect(80 + k * 52, 390, 38, 12);
   }
-  // colour chip slam
-  const s = 1 + 0.4 * Math.exp(-bl * 16);
-  const font = FONT.display(150);
-  const w = measure(label, font, 6) + 120;
+  // colour chip slam, scaled to fit the column
+  const font = FONT.display(120);
+  const w = measure(label, font, 6) + 110;
+  const s = Math.min(1, 560 / w) * (1 + 0.4 * Math.exp(-bl * 16));
   ctx.save();
-  ctx.translate(W / 2, H - 230);
+  ctx.translate(80 + (w * Math.min(1, 560 / w)) / 2, 700);
   ctx.rotate((i % 2 ? 2 : -2) * Math.PI / 180);
   ctx.scale(s, s);
   ctx.fillStyle = 'rgba(0,0,0,0.35)';
-  ctx.fillRect(-w / 2 + 16, -100 + 18, w, 200);
+  ctx.fillRect(-w / 2 + 16, -90 + 18, w, 180);
   ctx.fillStyle = chip;
-  ctx.fillRect(-w / 2, -100, w, 200);
-  if (chip === C.white || chip === '#E8DCC7') {
-    ctx.strokeStyle = C.ink;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(-w / 2, -100, w, 200);
-  }
+  ctx.fillRect(-w / 2, -90, w, 180);
+  ctx.strokeStyle = chipFg === C.ink ? C.ink : C.lime;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(-w / 2, -90, w, 180);
   text(label, 0, 6, { font, color: chipFg, align: 'center', baseline: 'middle', spacing: 6 });
   ctx.restore();
 }
 
-// 12 – 14 bars · the bundle
+// 14 – 16 bars · the bundle
 const BUNDLE = [
-  ['hat', 'HAT', [0, 0, 600, 768], 0.5, 0.5],
-  ['tee', 'TEE', null, 0.5, 0.45],
-  ['tote', 'TOTE', null, 0.5, 0.5],
-  ['bottles', 'BOTTLE', [0, 0, 600, 768], 0.75, 0.5],
+  ['hat', 'HAT'],
+  ['tee', 'TEE'],
+  ['tote', 'TOTE'],
+  ['bottles', 'BOTTLE'],
 ];
 function sceneBundle(lt, t) {
   background(t, { aurora: 1, grid: 1 });
@@ -644,30 +657,34 @@ function sceneBundle(lt, t) {
   ctx.translate(shake, -shake * 0.6);
   text('// ALL-IN BUNDLE', 120, 190, { font: FONT.mono(28), color: C.lime, spacing: 5, alpha: prog(lt, 0, 0.3) });
   wipeText('GET THE FULL FIT.', 110, 330, 140, prog(lt, 0.05, 0.5));
-  const tw = 360;
-  const th = 430;
-  const gap = 86;
+  const tw = 380;
+  const imgH = 360;
+  const th = imgH + 72;
+  const gap = 66;
   const total = tw * 4 + gap * 3;
   const x0 = (W - total) / 2;
-  BUNDLE.forEach(([key, label, src, fx, fy], k) => {
+  BUNDLE.forEach(([key, label], k) => {
     const at = BEAT * (k + 1);
     const q = prog(lt, at, at + 0.32);
     if (q <= 0) return;
     const e = eBack(q);
     const x = x0 + k * (tw + gap);
     const y = 420 + (1 - eOutExpo(q)) * 500;
+    // whole photo, bottom-aligned above its label
+    const [fw, fh] = fitSize(IMG[key], tw, imgH);
     ctx.save();
     ctx.translate(x + tw / 2, y + th / 2);
     ctx.rotate(((k % 2 ? 1 : -1) * 2.5 * (1 - eOutExpo(q))) * Math.PI / 180);
     ctx.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e);
     ctx.globalAlpha = clamp(q * 3);
+    const top = -th / 2 + (imgH - fh);
     ctx.fillStyle = C.white;
-    ctx.fillRect(-tw / 2 - 8, -th / 2 - 8, tw + 16, th + 16);
-    cover(IMG[key], -tw / 2, -th / 2, tw, th, { fx, fy, src });
+    ctx.fillRect(-fw / 2 - 8, top - 8, fw + 16, fh + 16);
+    ctx.drawImage(IMG[key], -fw / 2, top, fw, fh);
     ctx.fillStyle = C.ink;
-    ctx.fillRect(-tw / 2, th / 2 - 64, tw, 64);
-    text(label, -tw / 2 + 24, th / 2 - 20, { font: FONT.display(38), color: C.white, spacing: 4 });
-    text(`0${k + 1}`, tw / 2 - 24, th / 2 - 22, { font: FONT.mono(22), color: C.lime, align: 'right' });
+    ctx.fillRect(-tw / 2, th / 2 - 56, tw, 56);
+    text(label, -tw / 2 + 22, th / 2 - 16, { font: FONT.display(34), color: C.white, spacing: 4 });
+    text(`0${k + 1}`, tw / 2 - 22, th / 2 - 18, { font: FONT.mono(20), color: C.lime, align: 'right' });
     ctx.restore();
     if (k < 3) {
       text('+', x + tw + gap / 2, 420 + th / 2 + 30, {
@@ -683,29 +700,27 @@ function sceneBundle(lt, t) {
   ctx.restore();
 }
 
-// 14 – 16 bars · end card
+// 16 – 18 bars · end card
 function sceneEnd(lt, t) {
   background(t, { aurora: 1, grid: 1 });
   // diagonal ticker band
-  ctx.save();
-  ctx.translate(W / 2, H / 2 - 40);
-  ctx.rotate(-7 * Math.PI / 180);
   const bandP = eOutExpo(prog(lt, 0, 0.5));
-  ctx.globalAlpha = 0.95;
-  ctx.fillStyle = C.lime;
-  ctx.fillRect(-W, -70, W * 2 * bandP, 140);
-  ctx.translate(-W / 2, 0);
-  const unit = 'OFFICIAL MERCH  ●  DROP 001  ●  WEAR WHAT YOU BUILD  ●  ';
-  const font = FONT.display(64);
-  const uw = measure(unit, font, 4);
-  for (let x = -((t * 320) % uw) - uw; x < W * 1.5; x += uw) {
-    text(unit, x, 24, { font, color: C.ink, spacing: 4, alpha: bandP });
-  }
-  ctx.restore();
-  ctx.save();
-  ctx.fillStyle = 'rgba(7,7,10,0.45)';
-  ctx.fillRect(0, 0, W, H);
-  ctx.restore();
+  const band = (y, rot, bg, fg, speed) => {
+    ctx.save();
+    ctx.translate(W / 2, y);
+    ctx.rotate(rot * Math.PI / 180);
+    ctx.fillStyle = bg;
+    ctx.fillRect(-W, -46, W * 2 * bandP, 92);
+    ctx.translate(-W / 2, 0);
+    const unit = 'OFFICIAL MERCH  ●  DROP 001  ●  WEAR WHAT YOU BUILD  ●  ';
+    const font = FONT.display(46);
+    const uw = measure(unit, font, 4);
+    for (let x = -((t * speed) % uw) - uw; x < W * 1.5; x += uw) {
+      text(unit, x, 17, { font, color: fg, spacing: 4, alpha: bandP });
+    }
+    ctx.restore();
+  };
+  band(120, -3, C.lime, C.ink, 300);
   drawLogo(W / 2, H / 2 - 120, 940, (k) => prog(lt, 0.15 + k * 0.035, 0.6 + k * 0.035), {
     split: Math.max(0, 18 * (1 - prog(lt, 0.15, 0.8))),
   });
@@ -716,23 +731,32 @@ function sceneEnd(lt, t) {
   const bp = prog(lt, 1.0, 1.4);
   if (bp > 0) {
     const pulse = 1 + 0.03 * beatPulse(lt, 0);
-    const label = 'ORDER ON WHATSAPP  →';
-    const bf = FONT.display(40);
-    const w = measure(label, bf, 4) + 110;
-    const h = 96;
+    const label = 'ORDER NOW';
+    const bf = FONT.display(48);
+    const w = measure(label, bf, 6) + 140;
+    const h = 104;
     ctx.save();
-    ctx.translate(W / 2, H / 2 + 330);
+    ctx.translate(W / 2, H / 2 + 320);
     const s = pulse * (0.7 + 0.3 * eBack(bp));
     ctx.scale(s, s);
     ctx.globalAlpha = clamp(bp * 3);
     chamferPath(-w / 2, -h / 2, w, h, 18);
     ctx.fillStyle = C.lime;
     ctx.fill();
-    text(label, 0, 14, { font: bf, color: C.ink, align: 'center', spacing: 4 });
+    text(label, 0, 17, { font: bf, color: C.ink, align: 'center', spacing: 6 });
     ctx.restore();
   }
-  text('BEYOND CODE 2027  ·  SAT 03.04.2027  ·  IBADAN, OYO STATE', W / 2, H - 60, {
-    font: FONT.mono(24), color: 'rgba(255,255,255,0.6)', align: 'center', spacing: 4, alpha: prog(lt, 1.3, 1.8),
+  // "click the link below" with a bouncing arrow
+  const lp = prog(lt, 1.25, 1.6);
+  const bob = 8 * Math.abs(Math.sin(lt * Math.PI * 2 / (BEAT * 2)));
+  text('CLICK THE LINK BELOW', W / 2 - 24, H / 2 + 440, {
+    font: FONT.mono(32), color: C.white, align: 'center', spacing: 6, alpha: lp,
+  });
+  text('↓', W / 2 + measure('CLICK THE LINK BELOW', FONT.mono(32), 6) / 2 + 4, H / 2 + 440 + bob, {
+    font: FONT.mono(36), color: C.lime, alpha: lp,
+  });
+  text('BEYOND CODE 2027  ·  SAT 03.04.2027  ·  IBADAN, OYO STATE', W / 2, H - 38, {
+    font: FONT.mono(20), color: 'rgba(255,255,255,0.5)', align: 'center', spacing: 4, alpha: prog(lt, 1.3, 1.8),
   });
 }
 
@@ -743,9 +767,9 @@ const S = {
   count: BAR,
   collection: BAR * 2,
   products: BAR * 4,
-  colourways: BAR * 10,
-  bundle: BAR * 12,
-  end: BAR * 14,
+  colourways: BAR * (4 + PRODUCTS.length),
+  bundle: BAR * (6 + PRODUCTS.length),
+  end: BAR * (8 + PRODUCTS.length),
 };
 const WIPE_COLORS = [C.lime, C.tangerine, C.violet, C.lime, C.white, C.tangerine];
 // [time, kind]  kind: 'wipe' (diagonal colour sweep) or 'flash'
@@ -793,6 +817,7 @@ function diagonalWipe(t, ct, color) {
 function hud(t) {
   if (t >= S.count && t < S.collection) return;
   if (t >= S.colourways && t < S.bundle) return;
+  if (t >= S.end) return;
   const col = 'rgba(255,255,255,0.55)';
   text('BEYOND CODE // MERCH DROP 001', 70, 52, { font: FONT.mono(18), color: col, spacing: 3 });
   const sec = Math.floor(t);
@@ -1211,7 +1236,7 @@ const ready = (async () => {
       document.fonts.add(face);
     }),
   );
-  await Promise.all(Object.entries(IMAGES).map(async ([key, file]) => { IMG[key] = await loadImage(`assets/merch/${file}.png`); }));
+  await Promise.all(Object.entries(IMAGES).map(async ([key, file]) => { IMG[key] = await loadImage(`assets/merch/${file.includes('.') ? file : `${file}.png`}`); }));
   buildCaches();
   draw(0);
 })();

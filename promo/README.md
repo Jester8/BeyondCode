@@ -4,13 +4,20 @@
 synthesised 120 BPM soundtrack. Everything is drawn from code in `promo.js`,
 using the brand wordmark, palette, fonts and the binoculars poster.
 
+A second film, `merch.js` / `merch.html`, is a ~34-second merch drop spot
+(128 BPM afro-house soundtrack, product photos from `assets/merch/`). It gets
+one bar per entry in `PRODUCTS`, so adding a product lengthens it by 1.875 s.
+
 ## Re-render
 
 ```powershell
 cd promo
 npm install
 npm run render      # → ../output/video/beyond-code-promo.mp4 (H.264 + AAC, fast-start)
-node verify.mjs     # decodes the MP4 and saves stills to ../output/video/stills/
+npm run render:merch  # → ../output/video/beyond-code-merch.mp4
+node verify.mjs merch # decodes an MP4 and saves stills to ../output/video/stills/<film>/
+node frames.mjs merch 4 9.5  # quick preview frames, no encoding
+node clothes.mjs      # 1080×1350 "order now" cards → ../output/merch-images/
 ```
 
 Rendering uses your installed Chrome or Edge in headless mode (set

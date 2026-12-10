@@ -89,6 +89,7 @@ export const merchProducts: MerchProduct[] = [
     image: '/assets/merch/bucket-hat.png',
     description: 'A clean everyday bucket hat in classic black and white.',
     price: '₦5,000',
+    imageFit: 'contain',
     images: [
       {
         src: '/assets/merch/bucket-hat.png',
@@ -154,11 +155,72 @@ export const merchProducts: MerchProduct[] = [
     ],
   },
   {
+    slug: 'hoodie',
+    name: 'Hoodies',
+    image: '/assets/merch/hoodie-navy.jpg',
+    description: 'Heavyweight pullover hoodies with the full-colour logo, in navy, black, and white.',
+    price: '₦15,000',
+    imageFit: 'contain',
+    images: [
+      {
+        src: '/assets/merch/hoodie-navy.jpg',
+        color: 'Navy',
+        alt: 'Navy Beyond Code hoodie with the colorful logo',
+      },
+      {
+        src: '/assets/merch/hoodie-black.jpg',
+        color: 'Black',
+        alt: 'Black Beyond Code hoodie with the colorful logo',
+      },
+      {
+        src: '/assets/merch/hoodie-white.jpg',
+        color: 'White',
+        alt: 'White Beyond Code hoodie with the colorful logo',
+      },
+    ],
+    colors: [
+      { name: 'Navy', imageIndex: 0, swatch: 'bg-[#101C35]' },
+      { name: 'Black', imageIndex: 1, swatch: 'bg-ink' },
+      { name: 'White', imageIndex: 2, swatch: 'bg-white' },
+    ],
+  },
+  {
+    slug: 'polo',
+    name: 'Polo shirts',
+    image: '/assets/merch/polo-navy.jpg',
+    description: 'Piqué polo shirts with an embroidered chest logo, in navy, black, and white.',
+    price: '₦15,000',
+    imageFit: 'contain',
+    images: [
+      {
+        src: '/assets/merch/polo-navy.jpg',
+        color: 'Navy',
+        alt: 'Navy Beyond Code polo shirt with an embroidered logo',
+      },
+      {
+        src: '/assets/merch/polo-black.jpg',
+        color: 'Black',
+        alt: 'Black Beyond Code polo shirt with an embroidered logo',
+      },
+      {
+        src: '/assets/merch/polo-white.jpg',
+        color: 'White',
+        alt: 'White Beyond Code polo shirt with an embroidered logo',
+      },
+    ],
+    colors: [
+      { name: 'Navy', imageIndex: 0, swatch: 'bg-[#101C35]' },
+      { name: 'Black', imageIndex: 1, swatch: 'bg-ink' },
+      { name: 'White', imageIndex: 2, swatch: 'bg-white' },
+    ],
+  },
+  {
     slug: 'tote-bag',
     name: 'Tote bags',
     image: '/assets/merch/tote-navy.png',
     description: 'Five Beyond Code tote mockups in navy, black, white, and natural canvas.',
-    price: '₦4,000',
+    price: '₦5,000',
+    imageFit: 'contain',
     images: [
       {
         src: '/assets/merch/tote-navy.png',
@@ -221,10 +283,10 @@ export const merchProducts: MerchProduct[] = [
 
 export const merchBundle = {
   name: 'All-in bundle',
-  price: '₦35,000',
-  saving: 'Save ₦2,000',
+  price: '₦45,000',
+  saving: 'Save ₦16,000',
   description:
-    'Get one bucket hat, T-shirt, tote bag, and bottle together for one bundle price.',
+    'Get one of everything: T-shirt, hoodie, polo, bucket hat, tote bag, bottle, jotter and pen, all for one bundle price.',
 } as const;
 
 export function getMerchOrderUrl(
