@@ -64,8 +64,8 @@ export default function HomePage() {
             )}
           </div>
           <p className="hero-entrance-delayed mt-7 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Everything that happens after the code. A day for tech professionals
-            to trade real numbers, honest feedback and useful introductions.
+            A day for tech professionals to trade real numbers, honest feedback
+            and useful introductions.
           </p>
           <div className="hero-entrance-delayed mt-8 grid w-full max-w-[360px] grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:gap-3">
             <ButtonLink href="/register" fullWidth>
