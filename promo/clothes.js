@@ -213,6 +213,20 @@ const CARDS = {
     photos: [['pen-colors'], ['pen-purple']],
     colours: [['NAVY', '#101C35'], ['WHITE', '#FFFFFF'], ['PURPLE', '#7C3AED']],
   },
+  bundle: {
+    name: 'ALL-IN BUNDLE',
+    line: 'One of everything: all 8 items, one price.',
+    price: '45,000',
+    worth: '61,000',
+    saving: '16,000',
+    bg: C.ink,
+    even: true,
+    photos: [
+      ['tshirt-navy-logo', 'hoodie-navy.jpg', 'polo-navy.jpg', 'bucket-hat'],
+      ['tote-navy', 'bottles', 'jotter-navy', 'pen-colors'],
+    ],
+    colours: [],
+  },
 };
 
 /*
@@ -250,9 +264,18 @@ function orderCard(key, IMG) {
   const pw = W - 144;
   const ph = 545;
   const [main, extra] = spec.photos;
-  const mainH = extra ? 360 : ph;
-  photoRow(g, main.map((k) => IMG[k]), px, py, pw, mainH, 12);
-  if (extra) photoRow(g, extra.map((k) => IMG[k]), px + 120, py + mainH + 30, pw - 240, ph - mainH - 30, 8);
+  if (spec.even) {
+    // two equal rows (the bundle)
+    const rh = 150;
+    const gapY = 50;
+    const top = py + (ph - rh * 2 - gapY) / 2;
+    photoRow(g, main.map((k) => IMG[k]), px, top, pw, rh, 8);
+    photoRow(g, extra.map((k) => IMG[k]), px, top + rh + gapY, pw, rh, 8);
+  } else {
+    const mainH = extra ? 360 : ph;
+    photoRow(g, main.map((k) => IMG[k]), px, py, pw, mainH, 12);
+    if (extra) photoRow(g, extra.map((k) => IMG[k]), px + 120, py + mainH + 30, pw - 240, ph - mainH - 30, 8);
+  }
   brackets(g, px - 34, py - 34, pw + 68, ph + 68, 54, C.lime, 5);
 
   // price sticker (sits above the photos so it never covers one)
@@ -283,6 +306,21 @@ function orderCard(key, IMG) {
     g.strokeRect(sx, 1060, 40, 40);
     text(g, name, sx + 54, 1090, { font: FONT.mono(22), color: C.white, spacing: 2 });
     sx += 54 + measure(g, name, FONT.mono(22), 2) + 40;
+  }
+
+  // bundle saving line: "WORTH N61,000" struck through, then "SAVE N16,000"
+  if (spec.worth) {
+    const size = 40;
+    const font = FONT.display(size);
+    let x = 60;
+    text(g, 'WORTH ', x, 1098, { font, color: 'rgba(255,255,255,0.7)' });
+    x += measure(g, 'WORTH ', font);
+    const ww = price(g, spec.worth, x, 1098, size, 'rgba(255,255,255,0.7)');
+    g.fillStyle = C.tangerine;
+    g.fillRect(x - 6, 1083, ww + 12, 4);
+    x += ww + 40;
+    text(g, 'SAVE ', x, 1098, { font, color: C.lime });
+    price(g, spec.saving, x + measure(g, 'SAVE ', font), 1098, size, C.lime);
   }
 
   // call to action

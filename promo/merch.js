@@ -645,58 +645,106 @@ function sceneColourways(lt, t) {
 
 // 14 – 16 bars · the bundle
 const BUNDLE = [
-  ['hat', 'HAT'],
   ['tee', 'TEE'],
+  ['hoodie', 'HOODIE'],
+  ['polo', 'POLO'],
+  ['hat', 'HAT'],
   ['tote', 'TOTE'],
   ['bottles', 'BOTTLE'],
+  ['jotter', 'JOTTER'],
+  ['pens', 'PEN'],
 ];
 function sceneBundle(lt, t) {
   background(t, { aurora: 1, grid: 1 });
   const shake = lt > BAR * 1.5 ? (rand(Math.floor(t * 60)) - 0.5) * 10 * prog(lt, BAR * 1.5, BAR * 2) : 0;
   ctx.save();
   ctx.translate(shake, -shake * 0.6);
-  text('// ALL-IN BUNDLE', 120, 190, { font: FONT.mono(28), color: C.lime, spacing: 5, alpha: prog(lt, 0, 0.3) });
-  wipeText('GET THE FULL FIT.', 110, 330, 140, prog(lt, 0.05, 0.5));
-  const tw = 380;
-  const imgH = 360;
-  const th = imgH + 72;
-  const gap = 66;
-  const total = tw * 4 + gap * 3;
-  const x0 = (W - total) / 2;
+  text('// ALL-IN BUNDLE', 104, 170, { font: FONT.mono(28), color: C.lime, spacing: 5, alpha: prog(lt, 0, 0.3) });
+  wipeText('ONE OF EVERYTHING.', 98, 290, 116, prog(lt, 0.05, 0.5));
+
+  // 8 tiles, 4 × 2, each a whole photo above its label
+  const tw = 270;
+  const imgH = 190;
+  const th = imgH + 46;
+  const gx = 30;
+  const gy = 40;
+  const x0 = 104;
+  const y0 = 360;
   BUNDLE.forEach(([key, label], k) => {
-    const at = BEAT * (k + 1);
-    const q = prog(lt, at, at + 0.32);
+    const at = BEAT * (0.4 + k * 0.6);
+    const q = prog(lt, at, at + 0.3);
     if (q <= 0) return;
     const e = eBack(q);
-    const x = x0 + k * (tw + gap);
-    const y = 420 + (1 - eOutExpo(q)) * 500;
-    // whole photo, bottom-aligned above its label
+    const x = x0 + (k % 4) * (tw + gx);
+    const y = y0 + Math.floor(k / 4) * (th + gy) + (1 - eOutExpo(q)) * 220;
     const [fw, fh] = fitSize(IMG[key], tw, imgH);
     ctx.save();
     ctx.translate(x + tw / 2, y + th / 2);
-    ctx.rotate(((k % 2 ? 1 : -1) * 2.5 * (1 - eOutExpo(q))) * Math.PI / 180);
+    ctx.rotate(((k % 2 ? 1 : -1) * 3 * (1 - eOutExpo(q))) * Math.PI / 180);
     ctx.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e);
     ctx.globalAlpha = clamp(q * 3);
     const top = -th / 2 + (imgH - fh);
     ctx.fillStyle = C.white;
-    ctx.fillRect(-fw / 2 - 8, top - 8, fw + 16, fh + 16);
+    ctx.fillRect(-fw / 2 - 6, top - 6, fw + 12, fh + 12);
     ctx.drawImage(IMG[key], -fw / 2, top, fw, fh);
     ctx.fillStyle = C.ink;
-    ctx.fillRect(-tw / 2, th / 2 - 56, tw, 56);
-    text(label, -tw / 2 + 22, th / 2 - 16, { font: FONT.display(34), color: C.white, spacing: 4 });
-    text(`0${k + 1}`, tw / 2 - 22, th / 2 - 18, { font: FONT.mono(20), color: C.lime, align: 'right' });
+    ctx.fillRect(-tw / 2, th / 2 - 40, tw, 40);
+    text(label, -tw / 2 + 16, th / 2 - 11, { font: FONT.display(24), color: C.white, spacing: 3 });
+    text(`0${k + 1}`, tw / 2 - 16, th / 2 - 13, { font: FONT.mono(16), color: C.lime, align: 'right' });
     ctx.restore();
-    if (k < 3) {
-      text('+', x + tw + gap / 2, 420 + th / 2 + 30, {
-        font: FONT.display(96), color: C.lime, align: 'center', alpha: prog(lt, at + 0.2, at + 0.4),
-      });
-    }
   });
-  const fp = prog(lt, BEAT * 5.5, BEAT * 6);
+
+  // price column: was / now / saving
+  const px = 1330;
+  const wasP = prog(lt, BEAT * 5.2, BEAT * 5.6);
+  if (wasP > 0) {
+    ctx.save();
+    ctx.globalAlpha = wasP * 0.7;
+    text('BOUGHT SEPARATELY', px, 430, { font: FONT.mono(22), color: C.white, spacing: 4 });
+    price('61,000', px, 510, 60, C.white);
+    ctx.fillStyle = C.tangerine;
+    ctx.fillRect(px - 8, 488, measure('N61,000', FONT.display(60)) * wasP + 16, 8);
+    ctx.restore();
+  }
+  const sp = prog(lt, BEAT * 5.8, BEAT * 6.1);
+  if (sp > 0) {
+    const s = 1.6 - 0.6 * eBack(sp);
+    const size = 92;
+    const w = measure('N45,000', FONT.display(size)) + 90;
+    ctx.save();
+    ctx.translate(px, 660);
+    ctx.rotate(-3 * Math.PI / 180);
+    ctx.scale(s, s);
+    ctx.globalAlpha = clamp(sp * 4);
+    ctx.fillStyle = C.lime;
+    chamferPath(0, -size * 0.95, w, size * 1.3, 22);
+    ctx.fill();
+    price('45,000', 45, 0, size, C.ink);
+    ctx.restore();
+  }
+  const sv = prog(lt, BEAT * 6.4, BEAT * 6.9);
+  if (sv > 0) {
+    const size = 44;
+    const label = 'SAVE ';
+    const w = measure(label, FONT.display(size)) + measure('N16,000', FONT.display(size)) + 60;
+    const s = 0.55 + 0.45 * eBack(clamp(sv));
+    ctx.save();
+    ctx.translate(px + 20, 800);
+    ctx.rotate(4 * Math.PI / 180);
+    ctx.scale(s, s);
+    ctx.globalAlpha *= clamp(sv * 3);
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(8, -size + 10, w, size * 1.6);
+    ctx.fillStyle = C.tangerine;
+    ctx.fillRect(0, -size, w, size * 1.6);
+    text(label, 30, 14, { font: FONT.display(size), color: C.white });
+    price('16,000', 30 + measure(label, FONT.display(size)), 14, size, C.white);
+    ctx.restore();
+  }
+  const fp = prog(lt, BEAT * 6.6, BEAT * 7.1);
   text('ONE ORDER. ONE BUNDLE.', W / 2, 1000, {
     font: FONT.display(56), color: C.white, align: 'center', spacing: 6, alpha: fp,
   });
-  sticker('+ FREE PEN', 1560, 300, { bg: C.lime, fg: C.ink, rot: 6, p: prog(lt, BEAT * 6, BEAT * 6.6), size: 34 });
   ctx.restore();
 }
 
