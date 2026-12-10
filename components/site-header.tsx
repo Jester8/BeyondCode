@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowUpRightIcon } from '@/components/icons';
-import { BrandLogo } from '@/components/brand-logo';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -197,7 +197,14 @@ export function SiteHeader() {
       >
         <div className="relative mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-8">
           <Link href="/" aria-label="Beyond Code home" className="shrink-0">
-            <BrandLogo className="h-9 w-auto" />
+            <Image
+              src="/assets/beyond-code-logo-white.png"
+              alt="Beyond Code"
+              width={170}
+              height={76}
+              priority
+              className="h-9 w-auto"
+            />
           </Link>
 
           <nav

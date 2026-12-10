@@ -1,1 +1,1 @@
-{"name":"beyond-code-promo","private":true,"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"puppeteer-core":"^23.11.1"}}
+{"name":"beyond-code-promo","private":true,"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"mediabunny":"^1.66.6","puppeteer-core":"^23.11.1"}}

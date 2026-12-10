@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal } from '@/components/reveal';
-import { HeroStage } from '@/components/hero-stage';
+import { KineticTitle } from '@/components/kinetic-title';
+import { AfterCodeTyper } from '@/components/after-code-typer';
+import { CountdownSection } from '@/components/countdown-section';
 import { ArrowUpRightIcon } from '@/components/icons';
 import { MerchBundleFeature } from '@/components/merch-bundle-feature';
 import { merchProducts } from '@/components/merch-products';
@@ -28,39 +30,55 @@ const reasons = [
 export default function HomePage() {
   return (
     <main id="main-content">
-      <HeroStage />
-
-      <section
-        aria-label="Beyond Code topics"
-        className="border-b border-white/10 bg-ink py-4 text-white"
-      >
-        <p className="sr-only">
-          Markets, product, trust, money, communication, technology and people.
-        </p>
-        <div className="topic-marquee">
-          <div className="topic-marquee-track" aria-hidden="true">
-            {[0, 1].map((copy) => (
-              <div
-                key={copy}
-                className="flex shrink-0 items-center gap-8 px-8 font-display text-lg font-bold uppercase tracking-[0.06em] text-white/85 sm:text-2xl"
-              >
-                {['Markets', 'Product', 'Trust', 'Money', 'Communication', 'AI', 'People', 'Ethics'].map(
-                  (topic, index) => (
-                    <span key={topic} className="flex items-center gap-8">
-                      {topic}
-                      <span
-                        className={`h-2 w-2 ${
-                          ['bg-lime', 'bg-tangerine', 'bg-violet'][index % 3]
-                        }`}
-                      />
-                    </span>
-                  ),
-                )}
-              </div>
-            ))}
-          </div>
+      <section className="home-hero relative flex min-h-[680px] items-center justify-center overflow-hidden bg-ink px-0 pb-16 pt-[118px] text-center text-white sm:px-8 sm:pt-[165px]">
+        <div aria-hidden="true" className="absolute inset-0">
+          <Image
+            src="/assets/business-of-tech-event.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain object-center opacity-65 sm:object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/55 to-ink/90" />
         </div>
+        <Container className="relative z-10 flex flex-col items-center">
+          <KineticTitle />
+          <AfterCodeTyper />
+          <div className="mt-6 hidden flex-wrap justify-center gap-2 sm:flex">
+            {['Saturday 3 April 2027', '11:00am – 3:00pm', 'Ibadan, Oyo State'].map(
+              (detail, index) => (
+                <span
+                  key={detail}
+                  className={`rounded-md px-4 py-2 text-[11px] font-extrabold uppercase tracking-wide text-ink sm:text-sm ${
+                    index === 0
+                      ? 'bg-lime'
+                      : index === 1
+                        ? 'bg-tangerine text-white'
+                        : 'bg-white'
+                  }`}
+                >
+                  {detail}
+                </span>
+              ),
+            )}
+          </div>
+          <p className="hero-entrance-delayed mt-7 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
+            Everything that happens after the code. A day for tech professionals
+            to trade real numbers, honest feedback and useful introductions.
+          </p>
+          <div className="hero-entrance-delayed mt-8 grid w-full max-w-[360px] grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:gap-3">
+            <ButtonLink href="/register" fullWidth>
+              Reserve your seat
+            </ButtonLink>
+            <ButtonLink href="/programme" secondary fullWidth onDark>
+              Explore the programme
+            </ButtonLink>
+          </div>
+        </Container>
       </section>
+
+      <CountdownSection />
 
       <section className="relative overflow-hidden py-16 sm:py-28">
         <div aria-hidden="true" className="tech-grid-light absolute inset-0 [mask-image:linear-gradient(180deg,#000,transparent_70%)]" />

@@ -1,5 +1,6 @@
-// Records promo.html (picture + synthesised soundtrack) to an MP4 using a
-// locally installed Edge/Chrome in headless mode. No ffmpeg required.
+// Exports promo.html (picture + synthesised soundtrack) to a fast-start MP4
+// using a locally installed Chrome/Edge in headless mode (WebCodecs +
+// Mediabunny). No ffmpeg required.
 //
 //   cd promo && npm install && npm run render
 //
@@ -57,21 +58,20 @@ try {
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle0' });
   console.log(`Recording with ${executablePath} …`);
   const started = Date.now();
-  const result = await page.evaluate(() => window.record());
+  const result = await page.evaluate(() => window.exportMp4());
   await file.close();
   file = null;
 
-  const ext = result.mime.includes('mp4') ? 'mp4' : 'webm';
-  const finalPath = `${outDir}beyond-code-promo.${ext}`;
+  const finalPath = `${outDir}beyond-code-promo.mp4`;
   const { rename } = await import('node:fs/promises');
   await rename(tmpPath, finalPath);
   console.log(
     JSON.stringify({
       file: finalPath,
-      mime: result.mime,
+      video: result.videoCodec,
+      audio: result.audioCodec,
+      frames: result.frames,
       sizeMB: +(bytes / 1e6).toFixed(1),
-      framesDrawn: result.frames,
-      slowFrames: result.slowFrames,
       seconds: +((Date.now() - started) / 1000).toFixed(1),
     }),
   );

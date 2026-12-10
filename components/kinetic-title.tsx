@@ -1,6 +1,10 @@
 'use client';
 
+import '@fontsource-variable/space-grotesk';
 import { motion, useReducedMotion } from 'framer-motion';
+
+/** The hero keeps its original Space Grotesk wordmark styling. */
+const heroFont = "font-['Space_Grotesk_Variable',sans-serif]";
 
 export function KineticTitle() {
   const reduceMotion = useReducedMotion();
@@ -25,7 +29,7 @@ export function KineticTitle() {
     <>
       <h1
         aria-label="Beyond Code"
-        className="mt-7 text-[clamp(4rem,13vw,9rem)] font-extrabold leading-[0.86] tracking-[-0.01em] text-white"
+        className={`${heroFont} normal-case mt-7 text-[clamp(4rem,13vw,9rem)] font-extrabold leading-[0.86] tracking-[-0.075em] text-white`}
       >
         <span className="block" aria-hidden="true">
           {word('Beyond', 0.08)}
@@ -43,7 +47,7 @@ export function KineticTitle() {
         </span>
       </h1>
       <motion.p
-        className="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-4xl"
+        className={`${heroFont} normal-case mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-4xl`}
         initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{

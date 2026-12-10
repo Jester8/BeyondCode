@@ -1039,71 +1039,53 @@ window.drawAt = async (t) => {
 };
 
 /**
- * Real-time record of picture + sound. `onChunk(base64)` receives the encoded
- * stream progressively; resolves with the container type and frame count.
+ * Offline export: renders the soundtrack with an OfflineAudioContext, encodes
+ * every frame with WebCodecs (H.264 + AAC) and muxes a fast-start MP4 with
+ * Mediabunny. Frame-exact and independent of machine speed. The finished file
+ * is streamed out through `window.__saveChunk(base64)`.
  */
-window.record = async () => {
+window.exportMp4 = async ({ fps = 30, videoBitrate = 14_000_000 } = {}) => {
   await ready;
-  const actx = new AudioContext({ sampleRate: 48000 });
-  await actx.resume();
-  const dest = actx.createMediaStreamDestination();
-  const video = canvas.captureStream(30);
-  const stream = new MediaStream([...video.getVideoTracks(), ...dest.stream.getAudioTracks()]);
-  const mime = [
-    'video/mp4;codecs=avc1.640028,mp4a.40.2',
-    'video/mp4;codecs=avc1,mp4a',
-    'video/mp4',
-    'video/webm;codecs=vp9,opus',
-    'video/webm',
-  ].find((m) => MediaRecorder.isTypeSupported(m));
-  const recorder = new MediaRecorder(stream, {
-    mimeType: mime,
-    videoBitsPerSecond: 16_000_000,
-    audioBitsPerSecond: 192_000,
-  });
+  const mb = await import('./vendor/mediabunny.min.mjs');
 
-  let queue = Promise.resolve();
-  recorder.ondataavailable = (event) => {
-    if (!event.data.size) return;
-    const blob = event.data;
-    queue = queue.then(async () => {
-      const bytes = new Uint8Array(await blob.arrayBuffer());
-      let binary = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      }
-      await window.__saveChunk(btoa(binary));
-    });
-  };
+  const sampleRate = 48000;
+  const offline = new OfflineAudioContext(2, Math.ceil(sampleRate * DURATION), sampleRate);
+  buildAudio(offline, 0, offline.destination);
+  const soundtrack = await offline.startRendering();
 
-  draw(0);
-  const startAt = actx.currentTime + 0.3;
-  buildAudio(actx, startAt, dest);
-  recorder.start(500);
+  const videoCodec = (await mb.canEncodeVideo('avc', { width: W, height: H, bitrate: videoBitrate })) ? 'avc' : 'vp9';
+  const audioCodec = (await mb.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate, bitrate: 192_000 })) ? 'aac' : 'opus';
 
-  let frames = 0;
-  let slowFrames = 0;
-  let last = performance.now();
-  await new Promise((resolve) => {
-    const loop = () => {
-      const t = actx.currentTime - startAt;
-      draw(clamp(t, 0, DURATION));
-      frames++;
-      const now = performance.now();
-      if (now - last > 40) slowFrames++;
-      last = now;
-      if (t < DURATION + 0.1) requestAnimationFrame(loop);
-      else resolve();
-    };
-    requestAnimationFrame(loop);
+  const output = new mb.Output({
+    format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }),
+    target: new mb.BufferTarget(),
   });
-  await new Promise((resolve) => {
-    recorder.onstop = resolve;
-    recorder.stop();
-  });
-  await queue;
-  await actx.close();
-  return { mime, frames, slowFrames };
+  const video = new mb.CanvasSource(canvas, { codec: videoCodec, bitrate: videoBitrate, keyFrameInterval: 2 });
+  const audio = new mb.AudioBufferSource({ codec: audioCodec, bitrate: 192_000 });
+  output.addVideoTrack(video, { frameRate: fps });
+  output.addAudioTrack(audio);
+  await output.start();
+
+  const total = Math.round(DURATION * fps);
+  for (let i = 0; i < total; i++) {
+    draw(i / fps);
+    await video.add(i / fps, 1 / fps);
+    if (i % 90 === 0) console.log(`frame ${i}/${total}`);
+  }
+  await audio.add(soundtrack);
+  await output.finalize();
+
+  const bytes = new Uint8Array(output.target.buffer);
+  const CHUNK = 4 * 1024 * 1024;
+  for (let offset = 0; offset < bytes.length; offset += CHUNK) {
+    const part = bytes.subarray(offset, offset + CHUNK);
+    let binary = '';
+    for (let i = 0; i < part.length; i += 0x8000) {
+      binary += String.fromCharCode.apply(null, part.subarray(i, i + 0x8000));
+    }
+    await window.__saveChunk(btoa(binary));
+  }
+  return { videoCodec, audioCodec, frames: total, bytes: bytes.length };
 };
 
 /* preview UI */

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BrandLogo } from '@/components/brand-logo';
+import Image from 'next/image';
 import { MagneticLink } from '@/components/magnetic-link';
 
 export const whatsappLink =
@@ -195,7 +195,13 @@ export function SiteFooter() {
       <Container className="relative grid gap-12 py-14 md:grid-cols-[1.1fr_0.9fr] md:py-20">
         <div>
           <Link href="/" aria-label="Beyond Code home" className="block w-fit">
-            <BrandLogo className="h-16 w-auto sm:h-20" />
+            <Image
+              src="/assets/beyond-code-logo-white.png"
+              alt="Beyond Code"
+              width={180}
+              height={80}
+              className="h-12 w-auto sm:h-14"
+            />
           </Link>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/55">
             The business of tech: everything that happens after the code.
