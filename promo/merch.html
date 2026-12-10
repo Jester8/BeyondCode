@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beyond Code Merch Drop</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+        width: min(100vw, 177.78vh);
+        height: auto;
+        margin: 0 auto;
+      }
+      #controls {
+        position: fixed;
+        inset: auto 0 0 0;
+        display: none;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 16px;
+        background: rgb(0 0 0 / 70%);
+        font: 12px monospace;
+      }
+      body.preview #controls {
+        display: flex;
+      }
+      #scrub {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div id="controls">
+      <button id="play" type="button">Play (with sound)</button>
+      <input id="scrub" type="range" min="0" max="30" step="0.01" value="0" />
+      <span id="clock">0.00s</span>
+    </div>
+    <script src="merch.js"></script>
+  </body>
+</html>

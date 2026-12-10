@@ -1,5 +1,5 @@
 // Decodes the rendered MP4 in headless Chrome/Edge and saves stills, to check
-// the file plays back correctly:  node verify.mjs [seconds...]
+// the file plays back correctly:  node verify.mjs [promo|merch] [seconds...]
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -7,9 +7,11 @@ import puppeteer from 'puppeteer-core';
 import { startServer } from './serve.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
-const video = fileURLToPath(new URL('../output/video/beyond-code-promo.mp4', import.meta.url));
-const stillsDir = fileURLToPath(new URL('../output/video/stills/', import.meta.url));
-const times = process.argv.slice(2).map(Number);
+const args = process.argv.slice(2);
+const film = args[0] && Number.isNaN(Number(args[0])) ? args.shift() : 'promo';
+const video = fileURLToPath(new URL(`../output/video/beyond-code-${film}.mp4`, import.meta.url));
+const stillsDir = fileURLToPath(new URL(`../output/video/stills/${film}/`, import.meta.url));
+const times = args.map(Number);
 const at = times.length ? times : [1.8, 5.5, 8.2, 13.8, 18.6, 22.5, 26.6, 30.0, 34.0];
 
 const executablePath = [

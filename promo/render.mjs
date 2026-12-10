@@ -2,7 +2,8 @@
 // using a locally installed Chrome/Edge in headless mode (WebCodecs +
 // Mediabunny). No ffmpeg required.
 //
-//   cd promo && npm install && npm run render
+//   cd promo && npm install && npm run render        # main promo
+//   node render.mjs merch                            # merch drop film
 //
 import { mkdir, open } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -20,6 +21,8 @@ const browsers = [
 const executablePath = browsers.find((path) => existsSync(path));
 if (!executablePath) throw new Error('No Chrome/Edge found; set BROWSER_PATH.');
 
+const film = process.argv[2] ?? 'promo';
+if (!['promo', 'merch'].includes(film)) throw new Error(`Unknown film: ${film}`);
 const outDir = fileURLToPath(new URL('../output/video/', import.meta.url));
 await mkdir(outDir, { recursive: true });
 
@@ -47,7 +50,7 @@ try {
   page.on('console', (msg) => console.log('[page]', msg.text()));
   page.on('pageerror', (err) => console.error('[page error]', err.message));
 
-  const tmpPath = `${outDir}beyond-code-promo.part`;
+  const tmpPath = `${outDir}beyond-code-${film}.part`;
   file = await open(tmpPath, 'w');
   await page.exposeFunction('__saveChunk', async (b64) => {
     const buf = Buffer.from(b64, 'base64');
@@ -55,14 +58,14 @@ try {
     await file.write(buf);
   });
 
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle0' });
+  await page.goto(`http://127.0.0.1:${port}/${film}.html`, { waitUntil: 'networkidle0' });
   console.log(`Recording with ${executablePath} …`);
   const started = Date.now();
   const result = await page.evaluate(() => window.exportMp4());
   await file.close();
   file = null;
 
-  const finalPath = `${outDir}beyond-code-promo.mp4`;
+  const finalPath = `${outDir}beyond-code-${film}.mp4`;
   const { rename } = await import('node:fs/promises');
   await rename(tmpPath, finalPath);
   console.log(
