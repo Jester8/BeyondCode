@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Beyond Code 2027 — Anticipate flyer</title>
+    <style>
+      body { margin: 0; background: #222; }
+      canvas { display: block; max-height: 100vh; margin: 0 auto; }
+    </style>
+  </head>
+  <body>
+    <canvas id="flyer" width="1080" height="1350"></canvas>
+    <script src="icons3d.js"></script>
+    <script src="flyer.js"></script>
+    <script>
+      const flyerReady = (async () => {
+        const fonts = [
+          ['Chakra Petch', 'fonts/chakra-petch-latin-700-normal.woff2', '700'],
+          ['JetBrains Mono', 'fonts/jetbrains-mono-latin-500-normal.woff2', '500'],
+          ['Sen', 'fonts/sen-latin-400-normal.woff2', '400'],
+        ];
+        await Promise.all(fonts.map(async ([family, url, weight]) => {
+          const face = new FontFace(family, `url(${url})`, { weight });
+          await face.load();
+          document.fonts.add(face);
+        }));
+        drawFlyer(document.getElementById('flyer').getContext('2d'), 0);
+      })();
+      window.renderFlyer = async () => {
+        await flyerReady;
+        return document.getElementById('flyer').toDataURL('image/png');
+      };
+    </script>
+  </body>
+</html>

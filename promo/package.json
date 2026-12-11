@@ -4,7 +4,10 @@
     "type":  "module",
     "scripts":  {
                     "render":  "node render.mjs",
-                    "render:merch":  "node render.mjs merch"
+                    "render:merch":  "node render.mjs merch",
+                    "render:teaser":  "node render.mjs teaser",
+                    "render:anticipate":  "node render.mjs anticipate",
+                    "render:vertical":  "node render.mjs anticipate-vertical"
                 },
     "dependencies":  {
                          "mediabunny":  "^1.66.6",

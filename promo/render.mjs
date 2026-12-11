@@ -4,6 +4,9 @@
 //
 //   cd promo && npm install && npm run render        # main promo
 //   node render.mjs merch                            # merch drop film
+//   node render.mjs teaser                           # 20 s Anticipate teaser
+//   node render.mjs anticipate                       # Anticipate film (16:9)
+//   node render.mjs anticipate-vertical              # Anticipate, 9:16 for Reels / TikTok
 //
 import { mkdir, open } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -22,7 +25,7 @@ const executablePath = browsers.find((path) => existsSync(path));
 if (!executablePath) throw new Error('No Chrome/Edge found; set BROWSER_PATH.');
 
 const film = process.argv[2] ?? 'promo';
-if (!['promo', 'merch'].includes(film)) throw new Error(`Unknown film: ${film}`);
+if (!['promo', 'merch', 'teaser', 'anticipate', 'anticipate-vertical'].includes(film)) throw new Error(`Unknown film: ${film}`);
 const outDir = fileURLToPath(new URL('../output/video/', import.meta.url));
 await mkdir(outDir, { recursive: true });
 

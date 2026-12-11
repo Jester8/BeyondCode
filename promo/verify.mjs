@@ -1,5 +1,5 @@
 // Decodes the rendered MP4 in headless Chrome/Edge and saves stills, to check
-// the file plays back correctly:  node verify.mjs [promo|merch] [seconds...]
+// the file plays back correctly:  node verify.mjs [film] [seconds...]
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -34,9 +34,11 @@ try {
     const input = new mb.Input({ source: new mb.UrlSource('/_verify.mp4'), formats: mb.ALL_FORMATS });
     const videoTrack = await input.getPrimaryVideoTrack();
     const audioTrack = await input.getPrimaryAudioTrack();
-    const sink = new mb.CanvasSink(videoTrack, { width: 960, height: 540, fit: 'fill', poolSize: 1 });
+    const sw = videoTrack.displayWidth / 2;
+    const sh = videoTrack.displayHeight / 2;
+    const sink = new mb.CanvasSink(videoTrack, { width: sw, height: sh, fit: 'fill', poolSize: 1 });
     const c = document.createElement('canvas');
-    c.width = 960; c.height = 540;
+    c.width = sw; c.height = sh;
     const g = c.getContext('2d');
     const stills = [];
     let i = 0;
@@ -44,7 +46,7 @@ try {
       const t = times[i++];
       if (!wrapped) { stills.push({ t, brightness: null, png: null }); continue; }
       g.drawImage(wrapped.canvas, 0, 0);
-      const px = g.getImageData(0, 0, 960, 540).data;
+      const px = g.getImageData(0, 0, sw, sh).data;
       let sum = 0;
       for (let k = 0; k < px.length; k += 400) sum += px[k] + px[k + 1] + px[k + 2];
       stills.push({ t, brightness: +(sum / (px.length / 400) / 3).toFixed(1), png: c.toDataURL('image/png') });

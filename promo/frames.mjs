@@ -1,6 +1,6 @@
 // Grabs preview frames from a film without encoding it, for quick checks:
 //   node frames.mjs merch 2.5 5 9.1   → ../output/video/frames/merch/t2_5.png …
-// Each argument after the film name is a time in seconds. Frames are 960×540.
+// Each argument after the film name is a time in seconds. Frames are half size.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -26,9 +26,10 @@ try {
   for (const t of times) {
     const png = await page.evaluate(async (t) => {
       await window.drawAt(t);
+      const stage = document.getElementById('stage');
       const c = document.createElement('canvas');
-      c.width = 960; c.height = 540;
-      c.getContext('2d').drawImage(document.getElementById('stage'), 0, 0, 960, 540);
+      c.width = stage.width / 2; c.height = stage.height / 2;
+      c.getContext('2d').drawImage(stage, 0, 0, c.width, c.height);
       return c.toDataURL('image/png');
     }, t);
     const file = `${outDir}t${String(t).replace('.', '_')}.png`;
