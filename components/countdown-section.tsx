@@ -4,8 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { ButtonLink, Container, Eyebrow, eventDetails } from '@/components/site';
 
-/** 11:00 WAT on Saturday 3 April 2027. */
-const EVENT_START = Date.UTC(2027, 3, 3, 10, 0, 0);
+/** 10:00 WAT (09:00 UTC) on Saturday 3 April 2027. */
+const EVENT_START = Date.UTC(2027, 3, 3, 9, 0, 0);
 
 type Remaining = { days: number; hours: number; minutes: number; seconds: number };
 
@@ -89,7 +89,7 @@ export function CountdownSection() {
           </motion.div>
           <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55 sm:text-xs">
             <span className="h-1.5 w-1.5 animate-pulse bg-lime" aria-hidden="true" />
-            {eventDetails.shortDate} · 11:00 WAT
+            {eventDetails.shortDate} · 10:00 WAT
           </p>
         </div>
 

@@ -8,7 +8,7 @@ export const whatsappLink =
 export const eventDetails = {
   date: 'Saturday 3 April 2027',
   shortDate: 'Sat 03.04.2027',
-  time: '11:00am – 3:00pm',
+  time: '10:00am – 3:00pm',
   venue: 'Ibadan, Oyo State',
 } as const;
 
@@ -164,9 +164,6 @@ export function EventCta() {
             </div>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/register">Register now</ButtonLink>
-              <ButtonLink href={whatsappLink} secondary onDark>
-                Message us
-              </ButtonLink>
             </div>
           </div>
         </div>

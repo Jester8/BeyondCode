@@ -6,18 +6,20 @@ import {
   Eyebrow,
   FeatureCard,
   PageIntro,
-  whatsappLink,
 } from '@/components/site';
 
+const lumaLink = 'https://luma.com/xulrf8xs';
+const lumaEmbed = 'https://luma.com/embed/event/evt-7exdFEFZdF9H5BC/simple';
+
 const steps = [
-  ['Message us', 'Send a WhatsApp message or an email with your name, role and company.'],
-  ['Confirm your ticket', 'We reply with payment details and hold your seat once it is confirmed.'],
-  ['Show up ready', 'Arrive for 11:00am, collect your role-coloured badge and head to the Ask Board.'],
+  ['Fill in the form', 'Tell us your name, role and company, plus the one ask and one offer you will bring.'],
+  ['Get your confirmation', 'Tickets are free. We approve each registration and email you once your seat is held.'],
+  ['Show up ready', 'Arrive for 10:00am, collect your role-coloured badge and head to the Ask Board.'],
 ];
 
 const questions = [
   ['Who can attend?', 'Anyone who works in or near tech: founders, engineers, product people, sales and marketing, students and investors.'],
-  ['What time does it start and end?', 'Doors open for an 11:00am start and the day closes at 3:00pm on Saturday 3 April 2027.'],
+  ['What time does it start and end?', 'Doors open for a 10:00am start and the day closes at 3:00pm on Saturday 3 April 2027.'],
   ['Where is it?', 'The venue is still to be confirmed. Everyone who registers hears first.'],
   ['What is the Ask Board?', 'A board where you post one ask and one offer. You will meet people who can help with yours and need yours.'],
   ['What are the role-coloured badges?', 'Your badge colour shows your role, so you can find the right person in seconds.'],
@@ -34,7 +36,7 @@ export default function RegisterPage() {
       <PageIntro
         eyebrow="Register"
         title="Reserve your seat."
-        description="Three steps. Bring one ask and one offer, and arrive for 11:00am."
+        description="Three steps. Bring one ask and one offer, and arrive for 10:00am."
       />
 
       <section className="py-12 sm:py-20">
@@ -48,23 +50,23 @@ export default function RegisterPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-8 rounded-md bg-ink p-7 text-white sm:p-12">
-            <Eyebrow>Pick how you want to reach us</Eyebrow>
+          <Reveal className="mt-8 rounded-md bg-ink p-5 text-white sm:p-10">
+            <Eyebrow>Register on Luma</Eyebrow>
             <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
               Ready to be in the room?
             </h2>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <iframe
+              src={lumaEmbed}
+              title="Register for Beyond Code 2027 on Luma"
+              allow="fullscreen; payment"
+              className="mt-6 h-[620px] w-full rounded-md border border-white/15 bg-white"
+            />
+            <div className="mt-6">
               <a
-                href={whatsappLink}
+                href={lumaLink}
                 className="inline-flex min-h-12 items-center rounded-full bg-tangerine px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#e93d2a]"
               >
-                Register on WhatsApp
-              </a>
-              <a
-                href="mailto:samuelolu407@gmail.com?subject=Beyond%20Code%202027%20registration"
-                className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Register by email
+                Open the form on Luma
               </a>
             </div>
           </Reveal>

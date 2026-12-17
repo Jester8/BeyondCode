@@ -180,6 +180,7 @@ td {
 }
 tbody tr:nth-child(even) td { background: var(--stripe); }
 tr { break-inside: avoid; }
+tbody.cat { break-inside: avoid; }
 td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 tr.group td {
   background: var(--lilac) !important;

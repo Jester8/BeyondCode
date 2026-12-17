@@ -37,6 +37,8 @@ npm install
 npm run render      # → ../output/video/beyond-code-promo.mp4 (H.264 + AAC, fast-start)
 npm run render:merch  # → ../output/video/beyond-code-merch.mp4
 npm run render:teaser # → ../output/video/beyond-code-teaser.mp4
+npm run render:academy # -> ../output/video/beyond-code-academy.mp4 (48 s Academy promo)
+npm run render:register # -> ../output/video/beyond-code-register.mp4 (60 s, why register)
 npm run render:anticipate # → ../output/video/beyond-code-anticipate.mp4
 npm run render:vertical   # → ../output/video/beyond-code-anticipate-vertical.mp4 (9:16)
 node verify.mjs merch # decodes an MP4 and saves stills to ../output/video/stills/<film>/

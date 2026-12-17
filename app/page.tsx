@@ -46,7 +46,7 @@ export default function HomePage() {
           <KineticTitle />
           <AfterCodeTyper />
           <div className="mt-6 hidden flex-wrap justify-center gap-2 sm:flex">
-            {['Saturday 3 April 2027', '11:00am – 3:00pm', 'Ibadan, Oyo State'].map(
+            {['Saturday 3 April 2027', '10:00am – 3:00pm', 'Ibadan, Oyo State'].map(
               (detail, index) => (
                 <span
                   key={detail}
@@ -99,7 +99,7 @@ export default function HomePage() {
             </Reveal>
             <div className="mt-10 grid grid-cols-3 border-y border-line">
               {[
-                ['04', 'Hours'],
+                ['05', 'Hours'],
                 ['04', 'Sessions'],
                 ['05', 'Guest voices'],
               ].map(([number, label], index) => (

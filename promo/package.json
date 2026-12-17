@@ -6,6 +6,8 @@
                     "render":  "node render.mjs",
                     "render:merch":  "node render.mjs merch",
                     "render:teaser":  "node render.mjs teaser",
+                    "render:academy":  "node render.mjs academy",
+                    "render:register":  "node render.mjs register",
                     "render:anticipate":  "node render.mjs anticipate",
                     "render:vertical":  "node render.mjs anticipate-vertical"
                 },

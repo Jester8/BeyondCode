@@ -28,7 +28,7 @@ export default function ProgrammePage() {
         <Container className="grid gap-4 sm:grid-cols-3">
           {[
             ['Date', 'Saturday 3 April 2027'],
-            ['Time', '11:00am to 3:00pm'],
+            ['Time', '10:00am to 3:00pm'],
             ['Venue', 'Ibadan, Oyo State · to be confirmed'],
           ].map(([label, value], index) => (
             <Reveal key={label} delay={index * 70}>

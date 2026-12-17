@@ -33,7 +33,7 @@ const mobileSections = [
 const tickerItems = [
   'Sat 03.04.2027',
   'Ibadan, Oyo State',
-  '11:00 — 15:00 WAT',
+  '10:00 — 15:00 WAT',
   'The Business of Tech',
   'Seats are limited',
 ];
@@ -167,7 +167,7 @@ export function SiteHeader() {
         className="hidden overflow-hidden bg-lime py-1.5 text-ink sm:block"
       >
         <p className="sr-only">
-          Saturday 3 April 2027, Ibadan, Oyo State, 11:00am to 3:00pm.
+          Saturday 3 April 2027, Ibadan, Oyo State, 10:00am to 3:00pm.
         </p>
         <div className="event-ticker" aria-hidden="true">
           <div className="event-ticker-track">

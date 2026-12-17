@@ -19,7 +19,7 @@ export const metadata = {
 
 const eventDetails = [
   ['Date', 'Saturday 3 April 2027'],
-  ['Time', '11:00am – 3:00pm'],
+  ['Time', '10:00am – 3:00pm'],
   ['Location', 'Ibadan, Oyo State'],
   ['Capacity', '200 people'],
 ];

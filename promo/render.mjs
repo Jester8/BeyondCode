@@ -6,6 +6,8 @@
 //   node render.mjs merch                            # merch drop film
 //   node render.mjs teaser                           # 20 s Anticipate teaser
 //   node render.mjs anticipate                       # Anticipate film (16:9)
+//   node render.mjs academy                          # Beyond Code Academy promo (48 s)
+//   node render.mjs register                         # Why register for Beyond Code 2027 (60 s)
 //   node render.mjs anticipate-vertical              # Anticipate, 9:16 for Reels / TikTok
 //
 import { mkdir, open } from 'node:fs/promises';
@@ -25,7 +27,7 @@ const executablePath = browsers.find((path) => existsSync(path));
 if (!executablePath) throw new Error('No Chrome/Edge found; set BROWSER_PATH.');
 
 const film = process.argv[2] ?? 'promo';
-if (!['promo', 'merch', 'teaser', 'anticipate', 'anticipate-vertical'].includes(film)) throw new Error(`Unknown film: ${film}`);
+if (!['promo', 'merch', 'teaser', 'anticipate', 'anticipate-vertical', 'academy', 'register'].includes(film)) throw new Error(`Unknown film: ${film}`);
 const outDir = fileURLToPath(new URL('../output/video/', import.meta.url));
 await mkdir(outDir, { recursive: true });
 
