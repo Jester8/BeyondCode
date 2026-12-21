@@ -30,7 +30,7 @@ const speakers: Speaker[] = [
   },
   {
     name: 'Tope James',
-    role: 'Guest speaker',
+    role: 'Co-founder, ATC Africa',
     category: 'Confirmed speaker',
     image: '/assets/tope.jpg',
     accent: 'bg-[#FF6547]',
@@ -44,11 +44,11 @@ const speakers: Speaker[] = [
     accent: 'bg-[#C7C9F5]',
   },
   {
-    name: 'More voices coming soon',
-    role: 'Stay tuned for the next announcement.',
-    category: 'Guest speaker',
-    mark: '02',
-    accent: 'bg-[#C7C9F5]',
+    name: 'Tiamiu Owolabi',
+    role: 'CEO, Utility Point and Emeranda Global Investment',
+    category: 'Confirmed speaker',
+    image: '/assets/tiamiu-owolabi.jpg',
+    accent: 'bg-[#94CD01]',
   },
   {
     name: 'Meet our next guest soon',

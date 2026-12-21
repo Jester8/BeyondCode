@@ -11,7 +11,7 @@ import {
 export const metadata = {
   title: 'Speakers',
   description:
-    'Meet Beyond Code 2027 convener Olusanya Samuel, guest speakers Tope James and Emmanuel Tope, and upcoming speakers.',
+    'Meet Beyond Code 2027 convener Olusanya Samuel, guest speakers Tope James, Emmanuel Tope and Tiamiu Owolabi, and upcoming speakers.',
 };
 
 export default function SpeakersPage() {
@@ -19,7 +19,7 @@ export default function SpeakersPage() {
     <main id="main-content">
       <PageIntro
         eyebrow="Guest speakers"
-        title="Three confirmed voices. More to come."
+        title="Four confirmed voices. More to come."
         description="Meet our convener and guest speakers, and see who else is joining the room at Beyond Code 2027."
       />
 
