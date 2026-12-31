@@ -6,8 +6,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 const heroFont = "font-['Space_Grotesk_Variable',sans-serif]";
 
 const lines = [
-  { text: 'You’re good at tech.', className: 'text-white' },
-  { text: 'Get paid like it.', className: 'text-lime' },
+  { text: 'You can build it.', className: 'text-white' },
+  { text: 'Can you sell it?', className: 'text-lime' },
 ];
 
 export function HeroTitle() {
