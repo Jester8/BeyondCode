@@ -47,7 +47,7 @@ export function MagneticLink({
     >
       <Link
         href={href}
-        className={`group inline-flex items-center justify-center gap-2.5 font-display font-bold uppercase transition duration-300 ${
+        className={`group inline-flex grow items-center justify-center gap-2.5 font-display font-bold uppercase transition duration-300 ${
           secondary
             ? `rounded-sm border ${
                 onDark
