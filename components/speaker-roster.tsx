@@ -19,7 +19,7 @@ type Speaker = {
   href?: string;
 };
 
-const speakers: Speaker[] = [
+const allSpeakers: Speaker[] = [
   {
     name: 'Olusanya Samuel',
     role: 'Convener, Beyond Code',
@@ -66,6 +66,8 @@ const speakers: Speaker[] = [
   },
 ];
 
+const speakers = allSpeakers.filter((speaker) => Boolean(speaker.image));
+
 function SpeakerCard({ speaker }: { speaker: Speaker }) {
   const reduceMotion = useReducedMotion();
   const card = (
@@ -82,7 +84,7 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
             src={speaker.image}
             alt={speaker.name}
             fill
-            sizes="(max-width: 767px) 86vw, (max-width: 1023px) 44vw, 30vw"
+            sizes="(max-width: 767px) 86vw, (max-width: 1023px) 44vw, 23vw"
             className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (
@@ -135,7 +137,7 @@ export function SpeakerRoster() {
 
   return (
     <>
-      <div className="hidden auto-rows-fr grid-cols-2 gap-5 md:grid lg:grid-cols-3">
+      <div className="hidden auto-rows-fr grid-cols-2 gap-5 md:grid lg:grid-cols-4">
         {speakers.map((speaker) => (
           <SpeakerCard key={speaker.name} speaker={speaker} />
         ))}

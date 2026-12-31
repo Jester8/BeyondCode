@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal } from '@/components/reveal';
-import { KineticTitle } from '@/components/kinetic-title';
-import { AfterCodeTyper } from '@/components/after-code-typer';
+import { HeroTitle } from '@/components/hero-title';
 import { CountdownSection } from '@/components/countdown-section';
 import { ArrowUpRightIcon } from '@/components/icons';
 import { MerchBundleFeature } from '@/components/merch-bundle-feature';
@@ -33,18 +32,17 @@ export default function HomePage() {
       <section className="home-hero relative flex min-h-[680px] items-center justify-center overflow-hidden bg-ink px-0 pb-16 pt-[118px] text-center text-white sm:px-8 sm:pt-[165px]">
         <div aria-hidden="true" className="absolute inset-0">
           <Image
-            src="/assets/business-of-tech-event.png"
+            src="/assets/event-hero-speaker.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-contain object-center opacity-65 sm:object-right"
+            className="object-cover object-[70%_center] opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/55 to-ink/90" />
         </div>
         <Container className="relative z-10 flex flex-col items-center">
-          <KineticTitle />
-          <AfterCodeTyper />
+          <HeroTitle />
           <div className="mt-6 hidden flex-wrap justify-center gap-2 sm:flex">
             {['Saturday 3 April 2027', '10:00am – 3:00pm', 'Ibadan, Oyo State'].map(
               (detail, index) => (
@@ -64,10 +62,11 @@ export default function HomePage() {
             )}
           </div>
           <p className="hero-entrance-delayed mt-7 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg">
-            A day for tech professionals to trade real numbers, honest feedback
-            and useful introductions.
+            Spend a Saturday with people who have done it. Ask how they set
+            their prices, find clients and close deals, then go home knowing
+            your next move.
           </p>
-          <div className="hero-entrance-delayed mt-8 grid w-full max-w-[360px] grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:gap-3">
+          <div className="hero-entrance-delayed mt-8 grid w-full max-w-[360px] grid-cols-1 gap-2 sm:flex sm:w-auto sm:max-w-none sm:gap-3">
             <ButtonLink href="/register" fullWidth>
               Reserve your seat
             </ButtonLink>
@@ -396,7 +395,7 @@ export default function HomePage() {
                 technology community.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid w-full max-w-[360px] grid-cols-1 gap-3 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap">
               <ButtonLink href="/partners">Explore opportunities</ButtonLink>
               <ButtonLink
                 href="mailto:samuelolu407@gmail.com?subject=Beyond%20Code%20partnership"

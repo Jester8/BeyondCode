@@ -155,11 +155,11 @@ export default function MerchPage() {
               Choose a color on any product page, then place your order directly
               with the Beyond Code team on WhatsApp.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <div className="mx-auto mt-7 grid w-full max-w-[360px] grid-cols-1 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center">
               <ButtonLink href="mailto:samuelolu407@gmail.com?subject=Beyond%20Code%20merch">
                 Ask about merch
               </ButtonLink>
-              <ButtonLink href="/" secondary>
+              <ButtonLink href="/" secondary onDark>
                 Back to home
               </ButtonLink>
             </div>
